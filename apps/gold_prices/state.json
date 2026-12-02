@@ -2,11 +2,6 @@
   "samples": [
     {
       "symbol": "XAUUSD",
-      "timestamp": "2026-11-24T06:00:34.580000+00:00",
-      "price": 3631.800049
-    },
-    {
-      "symbol": "XAUUSD",
       "timestamp": "2026-11-24T06:30:22.328000+00:00",
       "price": 3617.0
     },
@@ -19899,6 +19894,86 @@
       "symbol": "XNGUSD",
       "timestamp": "2026-12-02T05:30:32+00:00",
       "price": 3.37085
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 3602.723
+    },
+    {
+      "symbol": "XAGUSD",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 43.1
+    },
+    {
+      "symbol": "XPTUSD",
+      "timestamp": "2026-12-02T06:00:34+00:00",
+      "price": 1314.08
+    },
+    {
+      "symbol": "XPDUSD",
+      "timestamp": "2026-12-02T06:00:25+00:00",
+      "price": 904.07
+    },
+    {
+      "symbol": "EURUSD",
+      "timestamp": "2026-12-02T06:00:31+00:00",
+      "price": 1.08611
+    },
+    {
+      "symbol": "GBPUSD",
+      "timestamp": "2026-12-02T06:00:27+00:00",
+      "price": 1.301595
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": "2026-12-02T06:00:29+00:00",
+      "price": 160.7235
+    },
+    {
+      "symbol": "AUDUSD",
+      "timestamp": "2026-12-02T06:00:31+00:00",
+      "price": 0.66306
+    },
+    {
+      "symbol": "USDCAD",
+      "timestamp": "2026-12-02T06:00:29+00:00",
+      "price": 1.426195
+    },
+    {
+      "symbol": "US30",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 50962.95
+    },
+    {
+      "symbol": "USTEC",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 27274.95
+    },
+    {
+      "symbol": "US500",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 7384.31
+    },
+    {
+      "symbol": "DE30",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 25573.35
+    },
+    {
+      "symbol": "USOIL",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 86.525
+    },
+    {
+      "symbol": "UKOIL",
+      "timestamp": "2026-12-02T06:00:35+00:00",
+      "price": 94.906
+    },
+    {
+      "symbol": "XNGUSD",
+      "timestamp": "2026-12-02T06:00:24+00:00",
+      "price": 3.359
     }
   ],
   "daily_open": {
@@ -20398,5 +20473,5 @@
     "daily_close": "2026-12-01",
     "weekend_closed": "2026-11-29"
   },
-  "last_price_slot": "2026-12-02T05:30:00+00:00"
+  "last_price_slot": "2026-12-02T06:00:00+00:00"
 }
