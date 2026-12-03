@@ -31,12 +31,16 @@ class ReliabilityTests(unittest.TestCase):
    result=news_bot.send_telegram('hello');self.assertEqual(result['message_id'],654)
  def test_limits_have_safe_minimum(self):self.assertGreaterEqual(news_bot.MAX_NEWS_PER_RUN,1);self.assertGreaterEqual(news_bot.MAX_AGE_HOURS,1)
 
- def test_geopolitical_and_energy_feeds_are_enabled(self):
-  for name in ('Conflict and Security','Oil Trade and Supply','Energy Shipping Routes','Trade and Sanctions'):
-   self.assertIn(name,news_bot.FEEDS);self.assertIn(name,news_bot.BREAKING_FEEDS)
- def test_oil_import_export_news_is_relevant(self):
+ def test_only_economic_and_energy_feeds_are_enabled(self):
+  for name in ('Conflict and Security','Oil Trade and Supply','Energy Shipping Routes','Trade and Sanctions','Geopolitical News'):
+   self.assertNotIn(name,news_bot.FEEDS)
+   self.assertNotIn(name,news_bot.BREAKING_FEEDS)
+  for name in ('Federal Reserve','BLS','BEA','Economic Reports','Oil and Energy'):
+   self.assertIn(name,news_bot.FEEDS)
+ def test_economic_oil_supply_news_is_relevant_but_sanctions_are_not(self):
   self.assertTrue(news_bot.is_relevant('OPEC+ cuts oil exports','Crude oil supply tightens'))
-  self.assertTrue(news_bot.is_relevant('New sanctions restrict oil imports',''))
+  self.assertTrue(news_bot.is_relevant('US crude oil imports increase','Monthly energy statistics'))
+  self.assertFalse(news_bot.is_relevant('New sanctions restrict oil imports',''))
  def test_shipping_chokepoint_is_classified_as_energy_and_geopolitical(self):
   from cross_market_impact import analyze_cross_market_impact
   result=analyze_cross_market_impact('Attack on oil tankers in the Strait of Hormuz')
