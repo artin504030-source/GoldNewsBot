@@ -47,7 +47,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.test_delivery == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.CHANNEL_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.NEWS_CHANNEL_ID }}
           TELEGRAM_TEST_LABEL: Gold News
           TELEGRAM_TEST_FOOTER: Gold Admin|News Admin
         run: python scripts/telegram_delivery_test.py
@@ -74,7 +74,7 @@ jobs:
         if: failure()
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          ALERT_CHAT_ID: ${{ secrets.NEWS_CHANNEL_ID }}
         run: python health_alert.py
 
       - name: Save news history to repository
