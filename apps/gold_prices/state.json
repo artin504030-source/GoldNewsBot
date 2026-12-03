@@ -41,11 +41,6 @@
       "price": 0.66558
     },
     {
-      "symbol": "USDCAD",
-      "timestamp": "2026-11-25T01:00:35+00:00",
-      "price": 1.426455
-    },
-    {
       "symbol": "US30",
       "timestamp": "2026-11-25T01:00:42+00:00",
       "price": 49955.95
@@ -20169,6 +20164,81 @@
       "symbol": "XNGUSD",
       "timestamp": "2026-12-03T00:29:02+00:00",
       "price": 3.33675
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 3642.333
+    },
+    {
+      "symbol": "XAGUSD",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 44.203
+    },
+    {
+      "symbol": "XPTUSD",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 1320.91
+    },
+    {
+      "symbol": "XPDUSD",
+      "timestamp": "2026-12-03T01:00:35+00:00",
+      "price": 936.53
+    },
+    {
+      "symbol": "EURUSD",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 1.08322
+    },
+    {
+      "symbol": "GBPUSD",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 1.300385
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": "2026-12-03T01:00:25+00:00",
+      "price": 160.8745
+    },
+    {
+      "symbol": "AUDUSD",
+      "timestamp": "2026-12-03T01:00:34+00:00",
+      "price": 0.66259
+    },
+    {
+      "symbol": "USDCAD",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 1.423865
+    },
+    {
+      "symbol": "US30",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 51065.95
+    },
+    {
+      "symbol": "USTEC",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 27274.49
+    },
+    {
+      "symbol": "US500",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 7384.9
+    },
+    {
+      "symbol": "DE30",
+      "timestamp": "2026-12-03T01:00:34+00:00",
+      "price": 25810.0
+    },
+    {
+      "symbol": "USOIL",
+      "timestamp": "2026-12-03T01:00:36+00:00",
+      "price": 86.723
+    },
+    {
+      "symbol": "XNGUSD",
+      "timestamp": "2026-12-03T01:00:07+00:00",
+      "price": 3.3404
     }
   ],
   "daily_open": {
@@ -20750,5 +20820,5 @@
     "daily_close": "2026-12-02",
     "weekend_closed": "2026-11-29"
   },
-  "last_price_slot": "2026-12-03T00:30:00+00:00"
+  "last_price_slot": "2026-12-03T01:00:00+00:00"
 }
