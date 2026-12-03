@@ -37,7 +37,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.test_delivery == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.GOLD_PRICES_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.GOLD_PRICES_CHANNEL_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.CHANNEL_ID }}
           TELEGRAM_TEST_LABEL: Gold Prices
           TELEGRAM_TEST_FOOTER: Gold Admin|Prices Admin
         run: python scripts/telegram_delivery_test.py
@@ -65,7 +65,7 @@ jobs:
         if: steps.market-hours.outputs.closed != 'true'
         env:
           GOLD_PRICES_BOT_TOKEN: ${{ secrets.GOLD_PRICES_BOT_TOKEN }}
-          GOLD_PRICES_CHANNEL_ID: ${{ secrets.GOLD_PRICES_CHANNEL_ID }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
         run: python -m apps.gold_prices.bot
 
       - name: Persist bot state
