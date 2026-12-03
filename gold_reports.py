@@ -21,7 +21,9 @@ LONDON = ZoneInfo("Europe/London")
 ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "gold_reports_state.json"
 TOKEN = os.environ.get("GOLD_REPORTS_BOT_TOKEN", "")
-CHAT_ID = os.environ.get("GOLD_REPORTS_CHANNEL_ID", "")
+MAIN_CHAT_ID = os.environ.get("CHANNEL_ID", "").strip()
+NEWS_CHAT_ID = os.environ.get("NEWS_CHANNEL_ID", "").strip()
+CHAT_IDS = list(dict.fromkeys(chat_id for chat_id in (MAIN_CHAT_ID, NEWS_CHAT_ID) if chat_id))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GoldReportsBot/1.0)"}
 FF_URL = "https://www.forexfactory.com/calendar"
 GOOGLE_RSS = "https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
@@ -523,25 +525,28 @@ def telegram_post(url, payload, timeout=25, retries=3):
 
 
 def send_telegram(text):
-    if not TOKEN or not CHAT_ID:
-        raise RuntimeError("Missing GOLD_REPORTS_BOT_TOKEN or GOLD_REPORTS_CHANNEL_ID secret")
+    if not TOKEN or not CHAT_IDS:
+        raise RuntimeError("Missing GOLD_REPORTS_BOT_TOKEN or CHANNEL_ID/NEWS_CHANNEL_ID secrets")
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
-    data = telegram_post(url, {
-        "chat_id": CHAT_ID, "text": text, "parse_mode": "HTML",
-        "disable_web_page_preview": True
-    })
-    message_id = data["result"]["message_id"]
+    sent = {}
+    for chat_id in CHAT_IDS:
+        data = telegram_post(url, {
+            "chat_id": chat_id, "text": text, "parse_mode": "HTML",
+            "disable_web_page_preview": True
+        })
+        message_id = data["result"]["message_id"]
+        sent[chat_id] = message_id
 
-    # Keep every Gold Reports message pinned silently; never unpin it automatically.
-    pin_url = f"https://api.telegram.org/bot{TOKEN}/pinChatMessage"
-    try:
-        telegram_post(pin_url, {
-            "chat_id": CHAT_ID, "message_id": message_id,
-            "disable_notification": True
-        }, timeout=20)
-    except Exception as exc:
-        print(f"WARNING: message sent but silent pin failed: {exc}", file=sys.stderr)
-    return message_id
+        # Keep every Gold Reports message silently pinned in each destination.
+        pin_url = f"https://api.telegram.org/bot{TOKEN}/pinChatMessage"
+        try:
+            telegram_post(pin_url, {
+                "chat_id": chat_id, "message_id": message_id,
+                "disable_notification": True
+            }, timeout=20)
+        except Exception as exc:
+            print(f"WARNING: message sent to {chat_id} but silent pin failed: {exc}", file=sys.stderr)
+    return sent
 
 def send_long_telegram(message, limit=3500):
     separator = "━━━━━━━━━━━━━━━━━━━━"
@@ -698,8 +703,8 @@ def monitor_events(events, state, now):
             state["post_sent"][key] = now.isoformat()
 
 def main():
-    if not TOKEN or not CHAT_ID:
-        raise RuntimeError("Configure GOLD_REPORTS_BOT_TOKEN and GOLD_REPORTS_CHANNEL_ID GitHub secrets.")
+    if not TOKEN or not CHAT_IDS:
+        raise RuntimeError("Configure GOLD_REPORTS_BOT_TOKEN, CHANNEL_ID, and NEWS_CHANNEL_ID GitHub secrets.")
     now = now_kabul()
     mode = os.environ.get("REPORTS_MODE", "monitor")
     events = (get_week_calendar_events(now.date(), days_ahead=7)
