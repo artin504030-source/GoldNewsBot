@@ -58,7 +58,7 @@ jobs:
         if: steps.market-hours.outputs.closed == 'true'
         env:
           GOLD_PRICES_BOT_TOKEN: ${{ secrets.GOLD_PRICES_BOT_TOKEN }}
-          GOLD_PRICES_CHANNEL_ID: ${{ secrets.GOLD_PRICES_CHANNEL_ID }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
         run: python -m apps.gold_prices.weekend
 
       - name: Run Gold Prices bot
