@@ -47,6 +47,7 @@ jobs:
         env:
           GOLD_PRICED_IN_ANALYST_BOT_TOKEN: ${{ secrets.GOLD_PRICED_IN_ANALYST_BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          NEWS_CHANNEL_ID: ${{ secrets.NEWS_CHANNEL_ID }}
           PRICED_IN_MODE: ${{ github.event.inputs.mode || 'analyze' }}
         run: |
           if [ -z "$GOLD_PRICED_IN_ANALYST_BOT_TOKEN" ]; then
