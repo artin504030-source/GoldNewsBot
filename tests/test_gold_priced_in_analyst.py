@@ -51,7 +51,7 @@ class TargetFilterTests(unittest.TestCase):
 
     def test_verify_channel_admin_warns_but_allows_delivery_without_pin_permission(self):
         import apps.gold_priced_in_analyst.__main__ as module
-        with patch.object(module, "telegram", side_effect=[
+        with patch.object(module, "CHAT_IDS", ["-100123"]), patch.object(module, "telegram", side_effect=[
             {"id": 123},
             {"status": "administrator", "can_pin_messages": False},
         ]), patch("builtins.print") as log:
