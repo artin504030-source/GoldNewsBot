@@ -14,6 +14,7 @@ import requests
 from .analysis import analyze_report, make_chart
 
 TOKEN = os.getenv("GOLD_PRICED_IN_ANALYST_BOT_TOKEN", "").strip()
+CHAT_ID = os.getenv("CHANNEL_ID", "").strip()  # legacy single-channel alias
 CHAT_IDS = list(dict.fromkeys(value.strip() for value in (
     os.getenv("CHANNEL_ID", ""), os.getenv("NEWS_CHANNEL_ID", "")
 ) if value.strip()))
