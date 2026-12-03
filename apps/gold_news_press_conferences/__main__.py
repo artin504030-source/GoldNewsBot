@@ -349,9 +349,9 @@ def fetch_conference_feed(session, retries=3, backoff_seconds=2):
 
 def main():
     token = os.getenv("BOT_TOKEN", "").strip()
-    chat_id = os.getenv("CHANNEL_ID", "").strip()
+    chat_id = (os.getenv("NEWS_CHANNEL_ID") or os.getenv("CHANNEL_ID", "")).strip()
     if not token or not chat_id:
-        raise RuntimeError("BOT_TOKEN and CHANNEL_ID are required")
+        raise RuntimeError("BOT_TOKEN and NEWS_CHANNEL_ID are required")
     seen = set(load_json(SEEN_PATH, []))
     archive = load_json(ARCHIVE_PATH, [])
     if not isinstance(archive, list):
