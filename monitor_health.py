@@ -18,7 +18,6 @@ WORKFLOWS = {
     "Gold News Bot": {"file": "news.yml", "interval": 15, "stale": 45, "events": {"schedule", "workflow_dispatch"}},
     "Gold News Daily Digest": {"file": "daily_digest.yml", "interval": 1440, "stale": 1560, "events": {"schedule", "workflow_dispatch"}},
     "Gold Prices Bot": {"file": "gold_prices.yml", "interval": 30, "stale": 90, "events": {"schedule", "workflow_dispatch"}},
-    "Gold Market Telegram Delivery": {"file": "gold_market_telegram.yml", "interval": 60, "stale": 150, "events": {"workflow_dispatch"}},
     "Gold News Analyst": {"file": "gold_news_analyst.yml", "interval": 15, "stale": 60, "events": {"workflow_run"}},
     "Gold Reports Bot": {"file": "gold_reports.yml", "interval": 10, "stale": 40, "events": {"schedule", "workflow_dispatch"}},
     "Gold Priced-In Analyst": {"file": "gold_priced_in_analyst.yml", "interval": 5, "stale": 25, "events": {"schedule", "workflow_run", "workflow_dispatch"}},
