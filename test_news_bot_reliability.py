@@ -1,6 +1,6 @@
 import os, sys, unittest, types
 from unittest.mock import Mock, patch
-os.environ.setdefault('BOT_TOKEN','unit-test-token');os.environ.setdefault('CHANNEL_ID','unit-test-channel')
+os.environ.setdefault('BOT_TOKEN','unit-test-token');os.environ.setdefault('NEWS_CHANNEL_ID','unit-test-news-channel')
 sys.path.insert(0,os.path.dirname(__file__))
 if 'feedparser' not in sys.modules: sys.modules['feedparser']=types.SimpleNamespace(parse=lambda data:types.SimpleNamespace(entries=[]))
 import news_bot
