@@ -1,77 +1,77 @@
 {
   "sources": {
     "Federal Reserve": {
-      "success_count": 4873,
+      "success_count": 4874,
       "failure_count": 5,
-      "last_status": "failure",
-      "last_checked_utc": "2026-12-04T04:05:23.174955+00:00",
-      "last_entries_count": 0,
+      "last_status": "success",
+      "last_checked_utc": "2026-12-04T04:10:22.143028+00:00",
+      "last_entries_count": 20,
       "last_mode": "breaking",
-      "last_error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml",
-      "last_success_utc": "2026-12-04T04:00:53.623203+00:00",
+      "last_error": null,
+      "last_success_utc": "2026-12-04T04:10:22.143028+00:00",
       "last_failure_utc": "2026-12-04T04:05:23.174955+00:00"
     },
     "BLS": {
-      "success_count": 4878,
+      "success_count": 4879,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:23.535222+00:00",
+      "last_checked_utc": "2026-12-04T04:10:22.297653+00:00",
       "last_entries_count": 1,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:23.535222+00:00"
+      "last_success_utc": "2026-12-04T04:10:22.297653+00:00"
     },
     "BEA": {
-      "success_count": 4873,
+      "success_count": 4874,
       "failure_count": 5,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:23.686053+00:00",
+      "last_checked_utc": "2026-12-04T04:10:22.792285+00:00",
       "last_entries_count": 51,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:23.686053+00:00",
+      "last_success_utc": "2026-12-04T04:10:22.792285+00:00",
       "last_failure_utc": "2026-11-27T13:25:28.751087+00:00"
     },
     "European Central Bank": {
-      "success_count": 4877,
+      "success_count": 4878,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:25.346481+00:00",
+      "last_checked_utc": "2026-12-04T04:10:24.336675+00:00",
       "last_entries_count": 15,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:25.346481+00:00"
+      "last_success_utc": "2026-12-04T04:10:24.336675+00:00"
     },
     "Eurostat": {
-      "success_count": 3137,
+      "success_count": 3138,
       "failure_count": 11,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:25.791187+00:00",
+      "last_checked_utc": "2026-12-04T04:10:24.867467+00:00",
       "last_entries_count": 0,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:25.791187+00:00",
+      "last_success_utc": "2026-12-04T04:10:24.867467+00:00",
       "last_failure_utc": "2026-12-03T10:41:43.591116+00:00"
     },
     "Bank of England": {
-      "success_count": 4877,
+      "success_count": 4878,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:26.252400+00:00",
+      "last_checked_utc": "2026-12-04T04:10:25.361818+00:00",
       "last_entries_count": 50,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:26.252400+00:00"
+      "last_success_utc": "2026-12-04T04:10:25.361818+00:00"
     },
     "Bank of Japan": {
-      "success_count": 4877,
+      "success_count": 4878,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:26.678770+00:00",
+      "last_checked_utc": "2026-12-04T04:10:25.590940+00:00",
       "last_entries_count": 46,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:26.678770+00:00"
+      "last_success_utc": "2026-12-04T04:10:25.590940+00:00"
     },
     "Gold Market": {
       "success_count": 1211,
@@ -85,69 +85,69 @@
       "last_failure_utc": "2026-12-04T00:03:20.146399+00:00"
     },
     "Economic Reports": {
-      "success_count": 4768,
+      "success_count": 4769,
       "failure_count": 73,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:27.219865+00:00",
+      "last_checked_utc": "2026-12-04T04:10:26.002015+00:00",
       "last_entries_count": 100,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:27.219865+00:00",
+      "last_success_utc": "2026-12-04T04:10:26.002015+00:00",
       "last_failure_utc": "2026-12-04T00:04:08.479946+00:00"
     },
     "Geopolitical News": {
-      "success_count": 4751,
+      "success_count": 4752,
       "failure_count": 76,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:27.787672+00:00",
+      "last_checked_utc": "2026-12-04T04:10:26.531923+00:00",
       "last_entries_count": 100,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:27.787672+00:00",
+      "last_success_utc": "2026-12-04T04:10:26.531923+00:00",
       "last_failure_utc": "2026-12-04T00:04:36.009718+00:00"
     },
     "Oil Trade and Supply": {
-      "success_count": 4551,
+      "success_count": 4552,
       "failure_count": 72,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:28.374215+00:00",
+      "last_checked_utc": "2026-12-04T04:10:27.071471+00:00",
       "last_entries_count": 100,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:28.374215+00:00",
+      "last_success_utc": "2026-12-04T04:10:27.071471+00:00",
       "last_failure_utc": "2026-12-04T00:05:29.242868+00:00"
     },
     "Energy Shipping Routes": {
-      "success_count": 4503,
+      "success_count": 4504,
       "failure_count": 72,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:28.927453+00:00",
+      "last_checked_utc": "2026-12-04T04:10:27.613491+00:00",
       "last_entries_count": 100,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:28.927453+00:00",
+      "last_success_utc": "2026-12-04T04:10:27.613491+00:00",
       "last_failure_utc": "2026-12-04T00:05:55.466319+00:00"
     },
     "Conflict and Security": {
-      "success_count": 4482,
+      "success_count": 4483,
       "failure_count": 75,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:29.458371+00:00",
-      "last_entries_count": 100,
+      "last_checked_utc": "2026-12-04T04:10:27.885047+00:00",
+      "last_entries_count": 28,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:29.458371+00:00",
+      "last_success_utc": "2026-12-04T04:10:27.885047+00:00",
       "last_failure_utc": "2026-12-04T00:06:22.375187+00:00"
     },
     "Trade and Sanctions": {
-      "success_count": 4489,
+      "success_count": 4490,
       "failure_count": 68,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:30.030868+00:00",
-      "last_entries_count": 40,
+      "last_checked_utc": "2026-12-04T04:10:28.431185+00:00",
+      "last_entries_count": 100,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:30.030868+00:00",
+      "last_success_utc": "2026-12-04T04:10:28.431185+00:00",
       "last_failure_utc": "2026-12-04T00:06:52.675919+00:00"
     },
     "Forex and Central Banks": {
@@ -206,25 +206,25 @@
       "last_failure_utc": "2026-12-04T00:01:28.050032+00:00"
     },
     "Google News — Europe Official Economic Releases": {
-      "success_count": 2516,
+      "success_count": 2517,
       "failure_count": 46,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:24.473311+00:00",
+      "last_checked_utc": "2026-12-04T04:10:23.277663+00:00",
       "last_entries_count": 100,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:24.473311+00:00",
+      "last_success_utc": "2026-12-04T04:10:23.277663+00:00",
       "last_failure_utc": "2026-12-04T00:01:43.515848+00:00"
     },
     "Google News — Asia Official Economic Releases": {
-      "success_count": 2516,
+      "success_count": 2517,
       "failure_count": 45,
       "last_status": "success",
-      "last_checked_utc": "2026-12-04T04:05:25.010207+00:00",
+      "last_checked_utc": "2026-12-04T04:10:23.705980+00:00",
       "last_entries_count": 100,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-04T04:05:25.010207+00:00",
+      "last_success_utc": "2026-12-04T04:10:23.705980+00:00",
       "last_failure_utc": "2026-12-04T00:02:27.013655+00:00"
     },
     "Google News — Europe Economic Expectations": {
@@ -250,6 +250,6 @@
       "last_failure_utc": "2026-12-04T00:02:50.091367+00:00"
     }
   },
-  "updated_at_utc": "2026-12-04T04:05:30.030868+00:00",
+  "updated_at_utc": "2026-12-04T04:10:28.431185+00:00",
   "last_mode": "breaking"
 }
