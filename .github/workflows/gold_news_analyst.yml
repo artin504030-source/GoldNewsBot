@@ -39,7 +39,7 @@ jobs:
       - name: Run analyst
         env:
           GOLD_NEWS_ANALYST_BOT_TOKEN: ${{ secrets.GOLD_NEWS_ANALYST_BOT_TOKEN }}
-          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          NEWS_CHANNEL_ID: ${{ secrets.NEWS_CHANNEL_ID }}
           DRY_RUN: "false"
           GOLD_NEWS_ANALYST_TRIGGERED_AFTER: ${{ github.event.workflow_run.run_started_at }}
           GOLD_NEWS_ANALYST_MAX_AGE_HOURS: "24"

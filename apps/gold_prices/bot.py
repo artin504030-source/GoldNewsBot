@@ -290,7 +290,7 @@ def telegram_send(text: str) -> None:
     signature = "<b>Gold Admin</b>\n<b>Prices Admin</b>"
     if not text.endswith(signature):
         text = f"{text}\n\n{signature}"
-    token = os.getenv("GOLD_PRICES_BOT_TOKEN"); chat_id = os.getenv("GOLD_PRICES_CHANNEL_ID")
+    token = os.getenv("GOLD_PRICES_BOT_TOKEN"); chat_id = os.getenv("CHANNEL_ID") or os.getenv("GOLD_PRICES_CHANNEL_ID")
     if not token or not chat_id:
         raise RuntimeError("Missing GOLD_PRICES_BOT_TOKEN or GOLD_PRICES_CHANNEL_ID GitHub secret")
     url = f"https://api.telegram.org/bot{token}/sendMessage"
@@ -449,7 +449,7 @@ def process(now: datetime, state: dict, sender=telegram_send, quote_fetcher=fetc
 
 
 def main() -> int:
-    if not os.getenv("GOLD_PRICES_BOT_TOKEN") or not os.getenv("GOLD_PRICES_CHANNEL_ID"):
+    if not os.getenv("GOLD_PRICES_BOT_TOKEN") or not (os.getenv("CHANNEL_ID") or os.getenv("GOLD_PRICES_CHANNEL_ID")):
         print("Gold Prices Telegram secrets are not configured; skipping delivery."); return 0
     now = datetime.now(UTC); state = load_state()
     try: sent = process(now, state)

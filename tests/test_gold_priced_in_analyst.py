@@ -17,22 +17,22 @@ class TargetFilterTests(unittest.TestCase):
 
     def test_target_chat_accepts_numeric_id(self):
         import apps.gold_priced_in_analyst.__main__ as module
-        old = module.CHAT_ID
+        old = module.CHAT_IDS
         try:
-            module.CHAT_ID = "-100123"
+            module.CHAT_IDS = ["-100123"]
             self.assertTrue(is_target_chat({"id": -100123}))
             self.assertFalse(is_target_chat({"id": -100456}))
         finally:
-            module.CHAT_ID = old
+            module.CHAT_IDS = old
 
     def test_target_chat_accepts_username(self):
         import apps.gold_priced_in_analyst.__main__ as module
-        old = module.CHAT_ID
+        old = module.CHAT_IDS
         try:
-            module.CHAT_ID = "@gold_channel"
+            module.CHAT_IDS = ["@gold_channel"]
             self.assertTrue(is_target_chat({"id": -100123, "username": "gold_channel"}))
         finally:
-            module.CHAT_ID = old
+            module.CHAT_IDS = old
 
     def test_discard_pending_updates_advances_offset_without_processing(self):
         import apps.gold_priced_in_analyst.__main__ as module
@@ -51,7 +51,7 @@ class TargetFilterTests(unittest.TestCase):
 
     def test_verify_channel_admin_warns_but_allows_delivery_without_pin_permission(self):
         import apps.gold_priced_in_analyst.__main__ as module
-        with patch.object(module, "telegram", side_effect=[
+        with patch.object(module, "CHAT_IDS", ["-100123"]), patch.object(module, "telegram", side_effect=[
             {"id": 123},
             {"status": "administrator", "can_pin_messages": False},
         ]), patch("builtins.print") as log:
@@ -64,7 +64,7 @@ class TargetFilterTests(unittest.TestCase):
             patch.object(module, "telegram", side_effect=RuntimeError("not enough rights")),
             patch("builtins.print") as log,
         ):
-            self.assertFalse(module.pin_channel_message(321))
+            self.assertFalse(module.pin_channel_message(321, '-100123'))
             self.assertTrue(any("Could not silently pin" in str(call) for call in log.call_args_list))
 
     def test_process_update_pins_analysis_and_chart(self):
@@ -72,9 +72,9 @@ class TargetFilterTests(unittest.TestCase):
         import tempfile
         from pathlib import Path
         from unittest.mock import Mock
-        old_chat = module.CHAT_ID
+        old_chat = module.CHAT_IDS
         try:
-            module.CHAT_ID = "-100123"
+            module.CHAT_IDS = ["-100123"]
             with tempfile.TemporaryDirectory() as tmp:
                 chart = Path(tmp) / "chart.png"
                 chart.write_bytes(b"chart")
@@ -100,7 +100,7 @@ class TargetFilterTests(unittest.TestCase):
                     self.assertEqual(api.call_args_list[2].args[0], "pinChatMessage")
                     self.assertEqual(api.call_args_list[2].args[1]["message_id"], 22)
         finally:
-            module.CHAT_ID = old_chat
+            module.CHAT_IDS = old_chat
 
     def test_extract_fields(self):
         fields = extract_fields("🌍 USD | US CPI\n🕘 زمان کابل: 2026-11-26 20:00\nپیش‌بینی عددی Forex Factory: 3.1%\nعدد واقعی: 3.2%")

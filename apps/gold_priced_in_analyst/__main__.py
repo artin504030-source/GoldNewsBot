@@ -14,7 +14,10 @@ import requests
 from .analysis import analyze_report, make_chart
 
 TOKEN = os.getenv("GOLD_PRICED_IN_ANALYST_BOT_TOKEN", "").strip()
-CHAT_ID = os.getenv("CHANNEL_ID", "").strip()
+CHAT_ID = os.getenv("CHANNEL_ID", "").strip()  # legacy single-channel alias
+CHAT_IDS = list(dict.fromkeys(value.strip() for value in (
+    os.getenv("CHANNEL_ID", ""), os.getenv("NEWS_CHANNEL_ID", "")
+) if value.strip()))
 STATE_PATH = Path(os.getenv("GOLD_PRICED_IN_ANALYST_STATE_PATH", "gold_priced_in_analyst_state.json"))
 PRE_TITLE = "پیش‌تحلیل رویداد اقتصادی"
 POST_TITLE = "نتیجه رویداد اقتصادی"
@@ -95,34 +98,34 @@ def extract_fields(text):
 
 
 def is_target_chat(chat):
-    configured = CHAT_ID.strip()
-    if str(chat.get("id", "")) == configured:
-        return True
+    chat_id = str(chat.get("id", ""))
     username = (chat.get("username") or "").lstrip("@").lower()
-    return bool(configured.startswith("@") and username == configured[1:].lower())
+    return any(
+        chat_id == configured or
+        (configured.startswith("@") and username == configured[1:].lower())
+        for configured in CHAT_IDS
+    )
 
 
 def verify_channel_admin():
     me = telegram("getMe", {})
-    member = telegram("getChatMember", {"chat_id": CHAT_ID, "user_id": me["id"]})
-    status = member.get("status")
-    print(f"Priced-In bot identity verified; target channel admin status: {status}.")
-    if status not in ("administrator", "creator"):
-        raise RuntimeError(
-            "Priced-In Analyst bot is not an administrator in the target channel. "
-            "Promote this bot to channel admin, then retry."
-        )
-    if not member.get("can_pin_messages", False):
-        print(
-            "WARNING: Priced-In Analyst bot lacks can_pin_messages permission. "
-            "Analysis and chart will still be delivered; pinning will be attempted and may fail."
-        )
+    for chat_id in CHAT_IDS:
+        member = telegram("getChatMember", {"chat_id": chat_id, "user_id": me["id"]})
+        status = member.get("status")
+        print(f"Priced-In bot identity verified; target channel {chat_id} admin status: {status}.")
+        if status not in ("administrator", "creator"):
+            raise RuntimeError(
+                f"Priced-In Analyst bot is not an administrator in channel {chat_id}. "
+                "Promote this bot to channel admin, then retry."
+            )
+        if not member.get("can_pin_messages", False):
+            print(f"WARNING: Priced-In Analyst bot lacks can_pin_messages in {chat_id}; pinning may fail.")
 
 
-def pin_channel_message(message_id):
+def pin_channel_message(message_id, chat_id):
     try:
         telegram("pinChatMessage", {
-            "chat_id": CHAT_ID,
+            "chat_id": chat_id,
             "message_id": int(message_id),
             "disable_notification": True,
         })
@@ -132,13 +135,13 @@ def pin_channel_message(message_id):
         return False
 
 
-def send_chart_photo(chart_path, caption, reply_to_message_id):
+def send_chart_photo(chart_path, caption, reply_to_message_id, chat_id):
     for attempt in range(4):
         with open(chart_path, "rb") as photo:
             response = requests.post(
                 f"https://api.telegram.org/bot{TOKEN}/sendPhoto",
                 data={
-                    "chat_id": CHAT_ID,
+                    "chat_id": chat_id,
                     "reply_to_message_id": int(reply_to_message_id),
                     "caption": escape(caption),
                     "parse_mode": "HTML",
@@ -176,28 +179,29 @@ def process_update(update):
     if not kind:
         return False
     msg_id = int(message["message_id"])
+    source_chat_id = str(message["chat"]["id"])
     text = message.get("text") or message.get("caption") or ""
     fields = extract_fields(text)
     analysis, chart_symbol, event_dt = analyze_report(kind, text, fields)
 
     # Pin the written analysis first so it remains available even if chart delivery fails.
     reply = telegram("sendMessage", {
-        "chat_id": CHAT_ID,
+        "chat_id": source_chat_id,
         "text": analysis,
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
         "reply_to_message_id": msg_id,
         "allow_sending_without_reply": True,
     })
-    analysis_pinned = pin_channel_message(reply["message_id"])
+    analysis_pinned = pin_channel_message(reply["message_id"], source_chat_id)
     if analysis_pinned:
         print(f"Pinned Priced-In analysis message {reply['message_id']}.")
 
     chart_path = None
     try:
         chart_path, chart_note = make_chart(chart_symbol, event_dt, kind)
-        chart_message = send_chart_photo(chart_path, chart_note, msg_id)
-        chart_pinned = pin_channel_message(chart_message["message_id"])
+        chart_message = send_chart_photo(chart_path, chart_note, msg_id, source_chat_id)
+        chart_pinned = pin_channel_message(chart_message["message_id"], source_chat_id)
         print(
             f"Sent chart message {chart_message['message_id']} for report {msg_id}; "
             f"silently_pinned={chart_pinned}."
@@ -234,8 +238,8 @@ def discard_pending_updates(state):
 
 
 def main():
-    if not TOKEN or not CHAT_ID:
-        raise RuntimeError("Set GOLD_PRICED_IN_ANALYST_BOT_TOKEN and CHANNEL_ID.")
+    if not TOKEN or not CHAT_IDS:
+        raise RuntimeError("Set GOLD_PRICED_IN_ANALYST_BOT_TOKEN, CHANNEL_ID, and NEWS_CHANNEL_ID.")
     verify_channel_admin()
     state = load_state()
     if os.getenv("PRICED_IN_MODE", "analyze").strip().lower() == "discard_pending":

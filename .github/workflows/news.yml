@@ -47,7 +47,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.test_delivery == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.CHANNEL_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.NEWS_CHANNEL_ID }}
           TELEGRAM_TEST_LABEL: Gold News
           TELEGRAM_TEST_FOOTER: Gold Admin|News Admin
         run: python scripts/telegram_delivery_test.py
@@ -58,7 +58,7 @@ jobs:
       - name: Run news bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          NEWS_CHANNEL_ID: ${{ secrets.NEWS_CHANNEL_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           BREAKING_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.breaking_only && 'true' || 'false' }}
         run: python news_bot.py
@@ -67,14 +67,14 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.dry_run != true
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          NEWS_CHANNEL_ID: ${{ secrets.NEWS_CHANNEL_ID }}
         run: python -m apps.gold_news_press_conferences
 
       - name: Send failure alert
         if: failure()
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          ALERT_CHAT_ID: ${{ secrets.NEWS_CHANNEL_ID }}
         run: python health_alert.py
 
       - name: Save news history to repository

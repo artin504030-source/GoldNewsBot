@@ -108,17 +108,25 @@ class GoldReportsScheduleTests(unittest.TestCase):
         )
         self.assertIn("در انتظار انتشار", message)
 
-    def test_silent_pin_is_persistent_and_never_unpinned(self):
-        with patch.object(gold_reports, "TOKEN", "token"):
-            with patch.object(gold_reports, "CHAT_ID", "channel"):
-                with patch("gold_reports.telegram_post", side_effect=[
-                    {"result": {"message_id": 123}},
-                    {"result": {"message_id": 123}},
-                ]) as post:
-                    gold_reports.send_telegram("test")
-        self.assertEqual(post.call_count, 2)
+    def test_silent_pin_is_persistent_in_both_channels(self):
+        with patch.object(gold_reports, "TOKEN", "token"), patch.object(
+            gold_reports, "CHAT_IDS", ["main-channel", "news-channel"]
+        ):
+            with patch("gold_reports.telegram_post", side_effect=[
+                {"result": {"message_id": 123}},
+                {"result": {"message_id": 123}},
+                {"result": {"message_id": 456}},
+                {"result": {"message_id": 456}},
+            ]) as post:
+                gold_reports.send_telegram("test")
+        self.assertEqual(post.call_count, 4)
+        self.assertEqual(post.call_args_list[0].args[1]["chat_id"], "main-channel")
+        self.assertEqual(post.call_args_list[1].args[1]["chat_id"], "main-channel")
         self.assertTrue(post.call_args_list[1].args[0].endswith("/pinChatMessage"))
         self.assertTrue(post.call_args_list[1].args[1]["disable_notification"])
+        self.assertEqual(post.call_args_list[2].args[1]["chat_id"], "news-channel")
+        self.assertEqual(post.call_args_list[3].args[1]["chat_id"], "news-channel")
+        self.assertTrue(post.call_args_list[3].args[0].endswith("/pinChatMessage"))
 
 
 if __name__ == "__main__":

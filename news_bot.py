@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 TOKEN = os.getenv("BOT_TOKEN")
-CHANNEL_ID = os.getenv("CHANNEL_ID")
+CHANNEL_ID = os.getenv("NEWS_CHANNEL_ID", "").strip()
 
 if not TOKEN or not CHANNEL_ID:
     raise SystemExit("تنظیمات تلگرام پیدا نشد.")
@@ -37,10 +37,9 @@ BREAKING_ONLY = os.getenv("BREAKING_ONLY", "false").lower() == "true"
 BREAKING_TERMS = (
     "breaking", "just in", "emergency meeting", "emergency rate", "unexpected rate",
     "surprise rate", "fed cuts rates", "fed raises rates", "rate cut announced",
-    "rate hike announced", "military strike", "airstrike", "missile attack", "invasion",
-    "major escalation", "ceasefire agreement", "bank collapse", "bank failure",
-    "bank defaults", "sovereign default", "financial panic", "emergency sanctions",
-    "explosion", "attack on", "central bank intervention", "strait of hormuz", "oil tanker", "pipeline disruption", "oil export ban", "oil embargo", "opec+", "shipping attack"
+    "rate hike announced", "bank collapse", "bank failure", "bank defaults",
+    "sovereign default", "financial panic", "central bank intervention", "opec+",
+    "unexpected oil production cut", "emergency oil supply announcement"
 )
 TRANSLATION_DELAY = 1.0
 
@@ -62,12 +61,7 @@ FEEDS = {
     "Gold Market": "https://news.google.com/rss/search?q=gold+OR+bullion+OR+precious+metals&hl=en-US&gl=US&ceid=US:en",
     "Forex and Central Banks": "https://news.google.com/rss/search?q=Federal+Reserve+OR+ECB+OR+Bank+of+England+OR+Bank+of+Japan+OR+forex+OR+currency&hl=en-US&gl=US&ceid=US:en",
     "Economic Reports": "https://news.google.com/rss/search?q=CPI+OR+PCE+OR+GDP+OR+NFP+OR+inflation+OR+interest+rates+OR+unemployment+OR+PMI&hl=en-US&gl=US&ceid=US:en",
-    "Geopolitical News": "https://news.google.com/rss/search?q=war+OR+sanctions+OR+Iran+OR+Israel+OR+Ukraine+OR+China+OR+trade+war+OR+tariffs&hl=en-US&gl=US&ceid=US:en",
     "Oil and Energy": "https://news.google.com/rss/search?q=crude+oil+OR+OPEC+OR+oil+prices+OR+natural+gas+OR+energy+markets&hl=en-US&gl=US&ceid=US:en",
-    "Oil Trade and Supply": "https://news.google.com/rss/search?q=oil+exports+OR+oil+imports+OR+crude+oil+exports+OR+oil+production+OR+oil+supply+OR+OPEC%2B+OR+oil+embargo&hl=en-US&gl=US&ceid=US:en",
-    "Energy Shipping Routes": "https://news.google.com/rss/search?q=Strait+of+Hormuz+OR+Red+Sea+shipping+OR+Suez+Canal+OR+Bab+el-Mandeb+OR+oil+tanker+OR+pipeline+disruption&hl=en-US&gl=US&ceid=US:en",
-    "Conflict and Security": "https://news.google.com/rss/search?q=war+OR+military+attack+OR+airstrike+OR+missile+OR+invasion+OR+ceasefire+OR+peace+talks+OR+geopolitical+crisis+OR+sanctions&hl=en-US&gl=US&ceid=US:en",
-    "Trade and Sanctions": "https://news.google.com/rss/search?q=trade+sanctions+OR+oil+sanctions+OR+export+ban+OR+import+restrictions+OR+tariffs+OR+trade+embargo+OR+shipping+restrictions&hl=en-US&gl=US&ceid=US:en",
     "China and Global Markets": "https://news.google.com/rss/search?q=China+economy+OR+Asian+markets+OR+Wall+Street+OR+stock+markets+OR+global+economy&hl=en-US&gl=US&ceid=US:en",
 }
 
@@ -89,7 +83,7 @@ SOURCE_DISPLAY_NAMES = {
 
 BREAKING_FEEDS = {
     name: url for name, url in FEEDS.items()
-    if name in {"Federal Reserve", "BLS", "BEA", "European Central Bank", "Eurostat", "Bank of England", "Bank of Japan", "Google News — Europe Official Economic Releases", "Google News — Asia Official Economic Releases", "Geopolitical News", "Conflict and Security", "Oil Trade and Supply", "Energy Shipping Routes", "Trade and Sanctions", "Economic Reports"}
+    if name in {"Federal Reserve", "BLS", "BEA", "European Central Bank", "Eurostat", "Bank of England", "Bank of Japan", "Google News — US Official Economic Releases", "Google News — US Economic Expectations", "Google News — Europe Official Economic Releases", "Google News — Europe Economic Expectations", "Google News — Asia Official Economic Releases", "Google News — Asia Economic Expectations", "Economic Reports", "Oil and Energy"}
 }
 
 EXCLUDE_TERMS = [
@@ -101,10 +95,10 @@ RELEVANCE_GROUPS = [
     ["gold price", "gold market", "gold futures", "gold bullion", "bullion market", "gold etf", "gold demand", "gold reserves", "central bank gold", "gold holdings", "precious metals", "precious metal prices", "gold investment", "gold trading", "gold drops", "gold rises", "gold tumbles", "gold rally"],
     ["federal reserve", "fomc", "fed rate", "fed funds", "us cpi", "u.s. cpi", "core cpi", "pce inflation", "nonfarm payroll", "non-farm payroll", "treasury yield", "us dollar", "u.s. dollar", "dollar index", "dxy", "us inflation", "u.s. inflation", "us economy", "u.s. economy", "interest rate decision"],
     ["european central bank", "ecb", "eurozone inflation", "euro area inflation", "bank of england", "boe rate", "bank of japan", "boj", "japanese yen", "gdp growth", "inflation report", "retail sales report", "unemployment rate", "employment report", "pmi report", "bond yields", "treasury yields", "forex market", "foreign exchange market", "currency markets"],
-    ["iran sanctions", "iran israel", "middle east conflict", "military strike", "airstrike", "ceasefire", "russia ukraine", "trade war", "tariffs", "oil prices", "crude oil", "opec", "china economy", "global financial markets", "banking crisis", "financial crisis", "oil exports", "oil imports", "oil supply", "oil production", "oil embargo", "oil tanker", "strait of hormuz", "red sea shipping", "suez canal", "bab el-mandeb", "pipeline disruption", "export ban", "import restrictions", "shipping attack", "trade sanctions"]
+    ["oil prices", "crude oil", "opec", "china economy", "global financial markets", "banking crisis", "financial crisis", "oil inventories", "oil production", "energy prices", "energy markets"]
 ]
-HIGH_IMPORTANCE = ["fomc rate decision", "fed rate decision", "interest rate decision", "rate decision", "cpi report", "core cpi", "nonfarm payroll", "non-farm payroll", "nfp report", "pce inflation", "central bank gold reserves", "central bank cuts rates", "central bank raises rates", "emergency rate", "military strike", "invasion", "major escalation", "ceasefire agreement", "banking crisis", "financial crisis"]
-MEDIUM_IMPORTANCE = ["inflation", "interest rate", "monetary policy", "gdp", "unemployment", "employment", "retail sales", "treasury yields", "bond yields", "sanctions", "trade war", "tariffs", "economic growth", "central bank", "gold demand", "gold reserves", "oil prices", "forex", "currency"]
+HIGH_IMPORTANCE = ["fomc rate decision", "fed rate decision", "interest rate decision", "rate decision", "cpi report", "core cpi", "nonfarm payroll", "non-farm payroll", "nfp report", "pce inflation", "central bank gold reserves", "central bank cuts rates", "central bank raises rates", "emergency rate", "banking crisis", "financial crisis"]
+MEDIUM_IMPORTANCE = ["inflation", "interest rate", "monetary policy", "gdp", "unemployment", "employment", "retail sales", "treasury yields", "bond yields", "economic growth", "central bank", "gold demand", "gold reserves", "oil prices", "forex", "currency"]
 LOW_IMPORTANCE = ["research", "researchers", "study", "scientists", "analysis", "opinion", "interview", "company", "mining project", "exploration"]
 
 class TelegramRateLimitError(RuntimeError):
