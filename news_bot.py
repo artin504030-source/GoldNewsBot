@@ -89,7 +89,9 @@ BREAKING_FEEDS = {
 EXCLUDE_TERMS = [
     "gold medal", "gold medals", "wins gold", "won gold", "athlete", "championship",
     "tournament", "swimmer", "football", "soccer", "basketball", "olympic", "sports",
-    "retailers that sell gold", "jewelry", "jewellery", "vending machine", "gold shop", "gold store"
+    "retailers that sell gold", "jewelry", "jewellery", "vending machine", "gold shop", "gold store",
+    "war", "armed conflict", "military", "geopolitical", "sanction", "ceasefire",
+    "invasion", "airstrike", "missile attack", "troops"
 ]
 RELEVANCE_GROUPS = [
     ["gold price", "gold market", "gold futures", "gold bullion", "bullion market", "gold etf", "gold demand", "gold reserves", "central bank gold", "gold holdings", "precious metals", "precious metal prices", "gold investment", "gold trading", "gold drops", "gold rises", "gold tumbles", "gold rally"],
