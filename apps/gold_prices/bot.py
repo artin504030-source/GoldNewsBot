@@ -287,6 +287,9 @@ def save_state(state: dict, path: Path = STATE_PATH) -> None:
 
 
 def telegram_send(text: str) -> None:
+    brand = "📡 <b>Gold Channel | XAU</b>"
+    if not text.startswith(brand):
+        text = f"{brand}\n\n{text}"
     signature = "<b>Gold Admin</b>\n<b>Prices Admin</b>"
     if not text.endswith(signature):
         text = f"{text}\n\n{signature}"

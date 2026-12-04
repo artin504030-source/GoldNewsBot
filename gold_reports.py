@@ -525,6 +525,9 @@ def telegram_post(url, payload, timeout=25, retries=3):
 
 
 def send_telegram(text):
+    brand = "📡 <b>Gold Channel | XAU</b>"
+    if not text.startswith(brand):
+        text = f"{brand}\n\n{text}"
     if not TOKEN or not CHAT_IDS:
         raise RuntimeError("Missing GOLD_REPORTS_BOT_TOKEN or CHANNEL_ID/NEWS_CHANNEL_ID secrets")
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"

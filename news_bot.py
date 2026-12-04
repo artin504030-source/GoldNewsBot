@@ -474,7 +474,8 @@ def make_message(source, entry):
         "⚠️ این تحلیل بر اساس اطلاعات زمان انتشار خبر است و سیگنال معاملاتی یا توصیه خریدوفروش نیست.",
     ])
     return (
-        "📰 خبر | Gold News\n\n"
+        "📡 <b>Gold Channel | XAU</b>\n"
+        "📰 <b>خبر اقتصادی | Gold News</b>\n\n"
         f"📰 عنوان: {persian_title}\n"
         + "\n".join(body_lines)
         + "\n\nGold Admin\nNews Admin"

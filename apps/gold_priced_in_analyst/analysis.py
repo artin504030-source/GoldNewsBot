@@ -196,7 +196,7 @@ def analyze_report(kind, text, fields):
         data_error = ""
     cross_market, cross_errors = get_cross_market_bars()
     impact, symbols = impact_text(kind, text, fields)
-    lines = ["🟡 <b>بررسی پیش‌خورشدن و واکنش بازار</b>", ""]
+    lines = ["📡 <b>Gold Channel | XAU</b>", "", "🟡 <b>بررسی پیش‌خورشدن و واکنش بازار</b>", ""]
     if kind == "pre":
         if points:
             status, evidence = classify_pre(points, event_dt, fields.get("forecast", ""), fields.get("previous", ""), text, cross_market)
