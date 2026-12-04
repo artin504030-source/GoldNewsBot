@@ -2,86 +2,6 @@
   "samples": [
     {
       "symbol": "XAUUSD",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 3563.7845
-    },
-    {
-      "symbol": "XAGUSD",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 41.559
-    },
-    {
-      "symbol": "XPTUSD",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 1305.68
-    },
-    {
-      "symbol": "XPDUSD",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 880.46
-    },
-    {
-      "symbol": "EURUSD",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 1.0973
-    },
-    {
-      "symbol": "GBPUSD",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 1.311435
-    },
-    {
-      "symbol": "USDJPY",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 159.2595
-    },
-    {
-      "symbol": "AUDUSD",
-      "timestamp": "2026-11-26T10:30:30+00:00",
-      "price": 0.66322
-    },
-    {
-      "symbol": "USDCAD",
-      "timestamp": "2026-11-26T10:30:29+00:00",
-      "price": 1.423265
-    },
-    {
-      "symbol": "US30",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 50379.95
-    },
-    {
-      "symbol": "USTEC",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 26211.69
-    },
-    {
-      "symbol": "US500",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 7225.64
-    },
-    {
-      "symbol": "DE30",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 25240.05
-    },
-    {
-      "symbol": "USOIL",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 83.134
-    },
-    {
-      "symbol": "UKOIL",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 90.026
-    },
-    {
-      "symbol": "XNGUSD",
-      "timestamp": "2026-11-26T10:30:31+00:00",
-      "price": 3.5055
-    },
-    {
-      "symbol": "XAUUSD",
       "timestamp": "2026-11-26T11:00:36+00:00",
       "price": 3556.8775
     },
@@ -19859,6 +19779,86 @@
       "symbol": "XNGUSD",
       "timestamp": "2026-12-04T09:59:51+00:00",
       "price": 3.4169
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 3645.307
+    },
+    {
+      "symbol": "XAGUSD",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 43.457
+    },
+    {
+      "symbol": "XPTUSD",
+      "timestamp": "2026-12-04T10:30:31+00:00",
+      "price": 1327.37
+    },
+    {
+      "symbol": "XPDUSD",
+      "timestamp": "2026-12-04T10:30:29+00:00",
+      "price": 938.84
+    },
+    {
+      "symbol": "EURUSD",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 1.080425
+    },
+    {
+      "symbol": "GBPUSD",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 1.293235
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 161.0355
+    },
+    {
+      "symbol": "AUDUSD",
+      "timestamp": "2026-12-04T10:30:27+00:00",
+      "price": 0.65628
+    },
+    {
+      "symbol": "USDCAD",
+      "timestamp": "2026-12-04T10:30:28+00:00",
+      "price": 1.427855
+    },
+    {
+      "symbol": "US30",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 51188.95
+    },
+    {
+      "symbol": "USTEC",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 27152.045
+    },
+    {
+      "symbol": "US500",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 7359.77
+    },
+    {
+      "symbol": "DE30",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 25895.65
+    },
+    {
+      "symbol": "USOIL",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 82.067
+    },
+    {
+      "symbol": "UKOIL",
+      "timestamp": "2026-12-04T10:30:32+00:00",
+      "price": 89.961
+    },
+    {
+      "symbol": "XNGUSD",
+      "timestamp": "2026-12-04T10:30:24+00:00",
+      "price": 3.4097
     }
   ],
   "daily_open": {
@@ -20522,5 +20522,5 @@
     "daily_close": "2026-12-03",
     "weekend_closed": "2026-11-29"
   },
-  "last_price_slot": "2026-12-04T10:00:00+00:00"
+  "last_price_slot": "2026-12-04T10:30:00+00:00"
 }
