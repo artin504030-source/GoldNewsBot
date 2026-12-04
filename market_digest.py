@@ -12,10 +12,9 @@ MARKET_BUCKETS = {
 }
 
 NON_ECONOMIC_EXCLUSIONS = (
-    "geopolitical", "geopolitics", "armed conflict", "military operation",
-    "military strike", "airstrike", "invasion", "ceasefire", "battlefield",
-    "troops", "missile attack", "war in ", "sanctions", "sanctioned",
-    "economic sanctions", "terrorist attack",
+    "geopolitical", "geopolitics", "war", "conflict", "sanction",
+    "armed conflict", "military", "airstrike", "invasion", "ceasefire",
+    "battlefield", "troops", "missile attack", "terrorist attack",
 )
 
 

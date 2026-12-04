@@ -8,9 +8,12 @@ class MarketDigestPolicyTests(unittest.TestCase):
         self.assertNotIn("geopolitics", MARKET_BUCKETS)
 
     def test_conflict_and_sanctions_news_are_excluded(self):
-        item = {"title": "Gold rises as war and sanctions dominate headlines", "summary": "Military conflict"}
-        self.assertFalse(is_economic_item(item))
-        self.assertEqual(categorize_news(item)["categories"], [])
+        for item in (
+            {"title": "Gold rises as war dominates headlines", "summary": "Political conflict"},
+            {"title": "Gold rises as sanctions dominate headlines", "summary": "Military measures"},
+        ):
+            self.assertFalse(is_economic_item(item))
+            self.assertEqual(categorize_news(item)["categories"], [])
 
     def test_economic_news_remains_in_digest(self):
         item = {"title": "US CPI inflation slows, lifting gold prices", "summary": "Consumer price index report"}
