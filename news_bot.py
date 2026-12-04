@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 TOKEN = os.getenv("BOT_TOKEN")
-CHANNEL_ID = os.getenv("NEWS_CHANNEL_ID") or os.getenv("CHANNEL_ID")
+CHANNEL_ID = os.getenv("NEWS_CHANNEL_ID", "").strip()
 
 if not TOKEN or not CHANNEL_ID:
     raise SystemExit("تنظیمات تلگرام پیدا نشد.")
