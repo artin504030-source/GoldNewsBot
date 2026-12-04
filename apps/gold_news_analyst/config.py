@@ -17,7 +17,7 @@ class Settings:
     @classmethod
     def from_env(cls):
         token = os.getenv("GOLD_NEWS_ANALYST_BOT_TOKEN", "").strip()
-        chat_id = (os.getenv("NEWS_CHANNEL_ID") or os.getenv("CHANNEL_ID", "")).strip()
+        chat_id = os.getenv("NEWS_CHANNEL_ID", "").strip()
         if not token or not chat_id:
             raise ValueError("Missing GOLD_NEWS_ANALYST_BOT_TOKEN or NEWS_CHANNEL_ID")
         return cls(token, chat_id,
