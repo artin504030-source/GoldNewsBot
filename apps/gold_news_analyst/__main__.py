@@ -25,6 +25,9 @@ def save_json_atomic(path, data):
         raise
 
 def send(token, chat_id, text, reply_to_message_id=None):
+    brand = "📡 <b>Gold Channel | XAU</b>"
+    if not text.startswith(brand):
+        text = f"{brand}\n\n{text}"
     payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
     if reply_to_message_id:
         payload["reply_to_message_id"] = int(reply_to_message_id)

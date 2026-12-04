@@ -8,12 +8,26 @@ MARKET_BUCKETS = {
     "energy": ("انرژی", ("oil", "crude", "opec", "natural gas", "energy")),
     "crypto": ("رمزارزها", ("bitcoin", "btc", "ethereum", "eth", "crypto")),
     "rates": ("نرخ بهره و اوراق", ("yield", "treasury", "bond", "interest rate", "fed", "fomc", "central bank", "rate decision")),
-    "geopolitics": ("ژئوپلیتیک", ("war", "conflict", "sanction", "tariff", "geopolitical", "military", "strike", "ceasefire")),
-    "china": ("چین", ("china", "chinese", "pboc", "yuan", "beijing")),
+     "china": ("چین", ("china", "chinese", "pboc", "yuan", "beijing")),
 }
+
+NON_ECONOMIC_EXCLUSIONS = (
+    "geopolitical", "geopolitics", "armed conflict", "military operation",
+    "military strike", "airstrike", "invasion", "ceasefire", "battlefield",
+    "troops", "missile attack", "war in ", "sanctions", "sanctioned",
+    "economic sanctions", "terrorist attack",
+)
+
+
+def is_economic_item(item):
+    text = (str(item.get("title", "")) + " " + str(item.get("summary", ""))).lower()
+    return not any(term in text for term in NON_ECONOMIC_EXCLUSIONS)
+
 
 def categorize_news(item):
     text = (str(item.get("title", "")) + " " + str(item.get("summary", ""))).lower()
+    if not is_economic_item(item):
+        return {"categories": [], "impact": {"symbols": []}}
     categories = [key for key, (_, terms) in MARKET_BUCKETS.items() if any(term in text for term in terms)]
     impact = analyze_cross_market_impact(item.get("title", ""), item.get("summary", ""), country=item.get("country"), currency=item.get("currency"))
     return {"categories": categories, "impact": impact}
@@ -22,6 +36,8 @@ def build_multi_market_digest(news, events, generated_at):
     categorized = []
     counts = {key: 0 for key in MARKET_BUCKETS}
     for item in news:
+        if not is_economic_item(item):
+            continue
         analyzed = categorize_news(item)
         item_copy = dict(item)
         item_copy["market_categories"] = analyzed["categories"]
@@ -29,7 +45,7 @@ def build_multi_market_digest(news, events, generated_at):
         categorized.append(item_copy)
         for category in analyzed["categories"]:
             counts[category] += 1
-    lines = ["🌐 گزارش روزانه چندبازاری | Multi-Market Digest", f"🕒 {generated_at}", "", "مرور ۲۴ ساعت اخیر؛ این گزارش تحلیل احتمالی است و سیگنال معامله نیست.", "", "📌 پوشش بازارها:"]
+    lines = ["📡 Gold Channel | XAU", "", "🌐 گزارش روزانه چندبازاری | Multi-Market Digest", f"🕒 {generated_at}", "", "مرور ۲۴ ساعت اخیر؛ این گزارش تحلیل احتمالی است و سیگنال معامله نیست.", "", "📌 پوشش بازارها:"]
     for key, (label, _) in MARKET_BUCKETS.items():
         lines.append(f"• {label}: {counts[key]} خبر")
     lines.extend(["", "📰 خبرهای مهم و ارتباط بازار:"])

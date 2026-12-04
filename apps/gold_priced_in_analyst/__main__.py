@@ -136,6 +136,9 @@ def pin_channel_message(message_id, chat_id):
 
 
 def send_chart_photo(chart_path, caption, reply_to_message_id, chat_id):
+    brand = "Gold Channel | XAU"
+    if not caption.startswith(brand):
+        caption = f"{brand}\n{caption}"
     for attempt in range(4):
         with open(chart_path, "rb") as photo:
             response = requests.post(
