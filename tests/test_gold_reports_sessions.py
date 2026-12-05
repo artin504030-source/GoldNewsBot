@@ -48,7 +48,7 @@ class GoldReportsSessionTests(unittest.TestCase):
     def test_forex_factory_403_does_not_block_session_monitoring(self):
         from requests.exceptions import HTTPError
         now = datetime(2026, 12, 5, 9, 0, tzinfo=KABUL)
-        with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")):
+        with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")), patch("gold_reports.get_showmytrades_calendar", side_effect=HTTPError("alternate unavailable")):
             events, available = fetch_calendar_for_run(now, "monitor")
         self.assertEqual(events, [])
         self.assertFalse(available)
@@ -56,7 +56,7 @@ class GoldReportsSessionTests(unittest.TestCase):
     def test_daily_session_schedule_can_run_when_calendar_is_unavailable(self):
         from requests.exceptions import HTTPError
         now = datetime(2026, 12, 5, 9, 0, tzinfo=KABUL)
-        with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")):
+        with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")), patch("gold_reports.get_showmytrades_calendar", side_effect=HTTPError("alternate unavailable")):
             events, available = fetch_calendar_for_run(now, "daily")
         self.assertEqual(events, [])
         self.assertFalse(available)
