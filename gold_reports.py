@@ -790,6 +790,13 @@ def fetch_calendar_for_run(now, mode):
         events = (get_week_calendar_events(now.date(), days_ahead=7)
                   if mode == "daily" and now.weekday() == 6
                   else get_calendar(now.date()))
+        # The weekly export is not a complete substitute for the Saturday
+        # full-month report. Never label a partial week as a monthly calendar.
+        if mode == "daily" and now.weekday() == 5 and any(
+            event.get("source_scope") == "current_week_export" for event in events
+        ):
+            print("Forex Factory monthly HTML is unavailable and its weekly export cannot support a full-month report.")
+            return [], False
         return events, True
     except requests.exceptions.RequestException as exc:
         # Forex Factory may temporarily reject cloud runners (for example HTTP 403).
