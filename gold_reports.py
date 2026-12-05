@@ -269,6 +269,15 @@ def _parse_ff_week_json(month_date):
     return sorted(events, key=lambda x: x["datetime_utc"])
 
 
+def _fetch_ff_html(url):
+    """Use a real Chrome TLS fingerprint first; fall back to requests if unavailable."""
+    try:
+        from curl_cffi import requests as curl_requests
+        return curl_requests.get(url, headers=UA, timeout=25, impersonate="chrome")
+    except ImportError:
+        return requests.get(url, headers=UA, timeout=25)
+
+
 def get_calendar(month_date=None):
     month_date = month_date or now_kabul().date()
     month_name = calendar.month_abbr[month_date.month].lower()
@@ -277,7 +286,7 @@ def get_calendar(month_date=None):
     last_error = None
     for attempt in range(2):
         try:
-            response = requests.get(url, headers=UA, timeout=25)
+            response = _fetch_ff_html(url)
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             tz_text = soup.get_text(" ", strip=True)
