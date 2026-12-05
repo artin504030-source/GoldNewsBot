@@ -44,5 +44,21 @@ class GoldReportsSessionTests(unittest.TestCase):
         self.assertEqual(SESSION_BOUNDARY_GRACE.total_seconds(), 7200)
 
 
+    def test_forex_factory_403_does_not_block_session_monitoring(self):
+        from requests.exceptions import HTTPError
+        now = datetime(2026, 12, 5, 9, 0, tzinfo=KABUL)
+        with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")):
+            events, available = gold_reports.fetch_calendar_for_run(now, "monitor")
+        self.assertEqual(events, [])
+        self.assertFalse(available)
+
+    def test_daily_session_schedule_can_run_when_calendar_is_unavailable(self):
+        from requests.exceptions import HTTPError
+        now = datetime(2026, 12, 5, 9, 0, tzinfo=KABUL)
+        with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")):
+            events, available = gold_reports.fetch_calendar_for_run(now, "daily")
+        self.assertEqual(events, [])
+        self.assertFalse(available)
+
 if __name__ == "__main__":
     unittest.main()
