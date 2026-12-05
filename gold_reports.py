@@ -403,7 +403,7 @@ def get_showmytrades_calendar(days=30):
                 "all_day": impact_raw == "holiday",
                 "source": SHOWMYTRADES_URL,
                 "source_name": "ShowMyTrades",
-                "source_scope": "independent_fallback",
+                "source_scope": "provider_fallback",
                 "source_confidence": clean(item.get("confidence", "")),
                 "status": clean(item.get("status", "scheduled")),
                 "event_id": clean(item.get("id", "")),
@@ -414,7 +414,7 @@ def get_showmytrades_calendar(days=30):
     if not events:
         raise RuntimeError("ShowMyTrades returned no parseable economic events.")
     print(
-        "Using independent ShowMyTrades fallback | "
+        "Using ShowMyTrades alternative fallback | "
         f"generated_at={generated} | events={len(events)} | "
         f"window={min(e['date'] for e in events)}..{max(e['date'] for e in events)}"
     )
@@ -889,7 +889,7 @@ def fetch_calendar_for_run(now, mode):
         print("Gold Reports calendar source: Forex Factory")
         return events, True
     except Exception as ff_exc:
-        print(f"Forex Factory unavailable; trying independent ShowMyTrades calendar: {ff_exc}", file=sys.stderr)
+        print(f"Forex Factory unavailable; trying ShowMyTrades alternative calendar: {ff_exc}", file=sys.stderr)
         try:
             events = get_showmytrades_calendar(days=30)
             print("Gold Reports calendar source: ShowMyTrades (fallback)")
