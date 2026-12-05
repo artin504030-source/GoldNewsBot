@@ -21,9 +21,10 @@ LONDON = ZoneInfo("Europe/London")
 ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "gold_reports_state.json"
 TOKEN = os.environ.get("GOLD_REPORTS_BOT_TOKEN", "")
-MAIN_CHAT_ID = os.environ.get("CHANNEL_ID", "").strip()
-NEWS_CHAT_ID = os.environ.get("NEWS_CHANNEL_ID", "").strip()
-CHAT_IDS = list(dict.fromkeys(chat_id for chat_id in (MAIN_CHAT_ID, NEWS_CHAT_ID) if chat_id))
+MAIN_CHAT_ID = (os.environ.get("CHANNEL_ID") or os.environ.get("NEWS_CHANNEL_ID") or "").strip()
+# Gold Reports publishes to one canonical destination only; do not duplicate posts
+# to a legacy NEWS_CHANNEL_ID when CHANNEL_ID is configured.
+CHAT_IDS = [MAIN_CHAT_ID] if MAIN_CHAT_ID else []
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GoldReportsBot/1.0)"}
 FF_URL = "https://www.forexfactory.com/calendar"
 GOOGLE_RSS = "https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
