@@ -100,7 +100,7 @@ RELEVANCE_GROUPS = [
     ["oil prices", "crude oil", "opec", "china economy", "global financial markets", "banking crisis", "financial crisis", "oil inventories", "oil production", "energy prices", "energy markets"]
 ]
 HIGH_IMPORTANCE = ["fomc rate decision", "fed rate decision", "interest rate decision", "rate decision", "cpi report", "core cpi", "nonfarm payroll", "non-farm payroll", "nfp report", "pce inflation", "central bank gold reserves", "central bank cuts rates", "central bank raises rates", "emergency rate", "banking crisis", "financial crisis"]
-MEDIUM_IMPORTANCE = ["inflation", "interest rate", "monetary policy", "gdp", "unemployment", "employment", "retail sales", "treasury yields", "bond yields", "economic growth", "central bank", "gold demand", "gold reserves", "oil prices", "forex", "currency"]
+MEDIUM_IMPORTANCE = ["inflation", "interest rate", "monetary policy", "gdp", "unemployment", "employment", "retail sales", "treasury yields", "bond yields", "economic growth", "central bank", "gold price", "gold market", "gold futures", "gold bullion", "gold etf", "gold demand", "gold reserves", "central bank gold", "gold holdings", "precious metals", "oil prices", "crude oil", "opec", "dollar index", "dxy", "forex", "currency"]
 LOW_IMPORTANCE = ["research", "researchers", "study", "scientists", "analysis", "opinion", "interview", "company", "mining project", "exploration"]
 
 class TelegramRateLimitError(RuntimeError):
@@ -217,6 +217,10 @@ def detect_importance(title, summary):
     if any(term in text for term in LOW_IMPORTANCE): return "کم"
     if any(term in text for term in MEDIUM_IMPORTANCE): return "متوسط"
     return "کم"
+
+def is_important_economic_news(title, summary=""):
+    """Only publish high- or medium-importance economic news; opinion/research noise stays out."""
+    return detect_importance(title, summary) in {"زیاد", "متوسط"}
 
 class ArticleTextParser(HTMLParser):
     """Extract readable article paragraphs while ignoring page chrome."""
@@ -518,6 +522,10 @@ def main():
                 if not is_relevant(title, summary):
                     seen.add(uid); save_seen(seen)
                     print("Filtered irrelevant news:", title); continue
+                importance = detect_importance(title, summary)
+                if importance not in {"زیاد", "متوسط"}:
+                    seen.add(uid); save_seen(seen)
+                    print("Filtered low-importance news:", title); continue
                 assessment = score_breaking_news(title, summary, source=source)
                 if BREAKING_ONLY and assessment["score"] < assessment["threshold"]: continue
                 published_dt = entry_datetime(entry)
@@ -528,7 +536,6 @@ def main():
                     archive = load_archive(); seen.add(uid); save_seen(seen)
                     print("Skipped cross-feed duplicate:", title); continue
                 symbols = detect_symbols(title, summary)
-                importance = detect_importance(title, summary)
                 print(f"Candidate | urgency={assessment['level']} score={assessment['score']} | importance={importance} | symbols={symbols} | title={title}")
                 message = make_message(source, entry)
                 try:
