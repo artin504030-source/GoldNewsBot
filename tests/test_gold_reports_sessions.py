@@ -57,7 +57,7 @@ class GoldReportsSessionTests(unittest.TestCase):
         from requests.exceptions import HTTPError
         now = datetime(2026, 12, 5, 9, 0, tzinfo=KABUL)
         with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")):
-            events, available = gold_reports.fetch_calendar_for_run(now, "daily")
+            events, available = fetch_calendar_for_run(now, "daily")
         self.assertEqual(events, [])
         self.assertFalse(available)
 
