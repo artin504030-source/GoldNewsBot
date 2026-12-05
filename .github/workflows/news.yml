@@ -43,12 +43,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Test Telegram delivery
+      - name: Test Telegram delivery to main channel
         if: github.event_name == 'workflow_dispatch' && inputs.test_delivery == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.CHANNEL_ID || secrets.NEWS_CHANNEL_ID }}
-          TELEGRAM_TEST_LABEL: Gold News
+          TELEGRAM_CHAT_ID: ${{ secrets.CHANNEL_ID }}
+          TELEGRAM_TEST_LABEL: Gold News | Main Channel
+          TELEGRAM_TEST_FOOTER: Gold Admin|News Admin
+        run: python scripts/telegram_delivery_test.py
+
+      - name: Test Telegram delivery to previous channel
+        if: github.event_name == 'workflow_dispatch' && inputs.test_delivery == true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.NEWS_CHANNEL_ID }}
+          TELEGRAM_TEST_LABEL: Gold News | Previous Channel
           TELEGRAM_TEST_FOOTER: Gold Admin|News Admin
         run: python scripts/telegram_delivery_test.py
 
