@@ -403,7 +403,9 @@ def send_telegram(message):
                 if response.status_code >= 500 and attempt < 2:
                     time.sleep(2 ** attempt)
                     continue
-                response.raise_for_status()
+                if not response.ok:
+                    detail = result.get("description") or response.text[:500] or "Unknown Telegram API error"
+                    raise requests.HTTPError(f"Telegram API {response.status_code}: {detail}", response=response)
                 if not result.get("ok"):
                     raise RuntimeError(str(result))
                 if first_message_id is None:
