@@ -26,8 +26,15 @@ NEWS_CHAT_ID = (os.environ.get("NEWS_CHANNEL_ID") or "").strip()
 # Gold Reports is intentionally shared by both destinations. If both secrets
 # point to the same channel, send only once.
 CHAT_IDS = list(dict.fromkeys(chat_id for chat_id in (MAIN_CHAT_ID, NEWS_CHAT_ID) if chat_id))
-UA = {"User-Agent": "Mozilla/5.0 (compatible; GoldReportsBot/1.0)"}
+UA = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.forexfactory.com/",
+    "Cache-Control": "no-cache",
+}
 FF_URL = "https://www.forexfactory.com/calendar"
+FF_WEEK_JSON = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 GOOGLE_RSS = "https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
 
 # Do not publish stale calendar results when the monitor resumes after an outage.
@@ -207,58 +214,129 @@ def save_state(state):
 def clean(s):
     return re.sub(r"\s+", " ", s or "").strip()
 
+def _parse_ff_week_json(month_date):
+    """Fallback to Forex Factory's own weekly export when its HTML page returns 403."""
+    response = requests.get(FF_WEEK_JSON, headers=UA, timeout=25)
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, list) or not payload:
+        raise RuntimeError("Forex Factory weekly export was empty or had an unexpected format.")
+
+    events = []
+    dates = []
+    for item in payload:
+        try:
+            raw_dt = item.get("date", "")
+            event_dt = datetime.fromisoformat(raw_dt.replace("Z", "+00:00"))
+            if event_dt.tzinfo is None:
+                event_dt = event_dt.replace(tzinfo=ZoneInfo("UTC"))
+            event_date = event_dt.date()
+            dates.append(event_date)
+            impact_raw = clean(item.get("impact", "")).lower()
+            impact = ("high" if impact_raw in ("high", "red")
+                      else "medium" if impact_raw in ("medium", "moderate", "orange")
+                      else "low")
+            currency = clean(item.get("country", "")).upper()
+            title = clean(item.get("title", ""))
+            if not title:
+                continue
+            events.append({
+                "date": event_date.isoformat(),
+                "datetime_utc": event_dt.astimezone(ZoneInfo("UTC")).isoformat(),
+                "datetime_kabul": event_dt.astimezone(KABUL).isoformat(),
+                "title": title,
+                "currency": currency,
+                "impact": impact,
+                "actual": clean(item.get("actual", "")),
+                "forecast": clean(item.get("forecast", "")),
+                "previous": clean(item.get("previous", "")),
+                "all_day": impact_raw == "holiday",
+                "source": FF_WEEK_JSON,
+                "source_scope": "current_week_export",
+            })
+        except (TypeError, ValueError, KeyError):
+            continue
+
+    if not dates or not events:
+        raise RuntimeError("Forex Factory weekly export contained no parseable calendar events.")
+    first_day, last_day = min(dates), max(dates)
+    if not (first_day <= month_date <= last_day):
+        raise RuntimeError(
+            f"Forex Factory weekly export does not cover requested date {month_date}; "
+            f"available range is {first_day} through {last_day}."
+        )
+    print(f"Using Forex Factory weekly export fallback | covered={first_day}..{last_day} | events={len(events)}")
+    return sorted(events, key=lambda x: x["datetime_utc"])
+
+
 def get_calendar(month_date=None):
     month_date = month_date or now_kabul().date()
     month_name = calendar.month_abbr[month_date.month].lower()
     month_arg = f"{month_name}.{month_date.year}"
     url = f"{FF_URL}?month={month_arg}"
-    response = requests.get(url, headers=UA, timeout=25)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    tz_text = soup.get_text(" ", strip=True)
-    tz_match = re.search(r"Calendar Time Zone:\s*([A-Za-z_]+/[A-Za-z_ ]+)", tz_text)
-    tz_name = tz_match.group(1).strip().replace(" ", "_") if tz_match else "UTC"
+    last_error = None
+    for attempt in range(2):
+        try:
+            response = requests.get(url, headers=UA, timeout=25)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, "html.parser")
+            tz_text = soup.get_text(" ", strip=True)
+            tz_match = re.search(r"Calendar Time Zone:\\s*([A-Za-z_]+/[A-Za-z_ ]+)", tz_text)
+            tz_name = tz_match.group(1).strip().replace(" ", "_") if tz_match else "UTC"
+            try:
+                calendar_tz = ZoneInfo(tz_name)
+            except Exception:
+                calendar_tz = ZoneInfo("UTC")
+            events = []
+            current_day = None
+            for row in soup.select("tr.calendar__row"):
+                date_cell = row.select_one("td.calendar__date")
+                if date_cell:
+                    raw_date = clean(date_cell.get_text(" ", strip=True))
+                    parsed = parse_ff_date(raw_date, month_date.year)
+                    if parsed:
+                        current_day = parsed
+                if current_day is None or current_day.month != month_date.month:
+                    continue
+                title = clean((row.select_one(".calendar__event-title") or row).get_text(" ", strip=True))
+                currency = clean((row.select_one(".calendar__currency") or row).get_text(" ", strip=True))
+                impact_el = row.select_one(".calendar__impact span")
+                impact = clean(" ".join(impact_el.get("class", [])) if impact_el else "")
+                impact = "high" if "red" in impact.lower() else ("medium" if "ora" in impact.lower() else ("low" if "yel" in impact.lower() else "low"))
+                time_text = clean((row.select_one(".calendar__time") or row).get_text(" ", strip=True))
+                actual = clean((row.select_one(".calendar__actual") or row).get_text(" ", strip=True))
+                forecast = clean((row.select_one(".calendar__forecast") or row).get_text(" ", strip=True))
+                previous = clean((row.select_one(".calendar__previous") or row).get_text(" ", strip=True))
+                if not title or title.lower() == "tentative":
+                    continue
+                all_day = time_text.lower() in ("all day", "day", "")
+                event_dt = datetime.combine(current_day, datetime.min.time(), calendar_tz) if all_day else parse_ff_time(current_day, time_text, calendar_tz)
+                if not event_dt:
+                    continue
+                events.append({
+                    "date": current_day.isoformat(), "datetime_utc": event_dt.astimezone(ZoneInfo("UTC")).isoformat(),
+                    "datetime_kabul": event_dt.astimezone(KABUL).isoformat(), "title": title,
+                    "currency": currency, "impact": impact, "actual": actual, "forecast": forecast,
+                    "previous": previous, "all_day": all_day, "source": url, "source_scope": "monthly_html"
+                })
+            if not events:
+                raise RuntimeError(f"Forex Factory returned no parseable events for {month_arg}.")
+            return sorted(events, key=lambda x: x["datetime_utc"])
+        except requests.exceptions.RequestException as exc:
+            last_error = exc
+            if attempt == 0:
+                time.sleep(1.5)
+        except RuntimeError as exc:
+            last_error = exc
+            break
+
+    print(f"Forex Factory monthly HTML unavailable; trying its weekly export: {last_error}", file=sys.stderr)
     try:
-        calendar_tz = ZoneInfo(tz_name)
-    except Exception:
-        calendar_tz = ZoneInfo("UTC")
-    events = []
-    current_day = None
-    for row in soup.select("tr.calendar__row"):
-        date_cell = row.select_one("td.calendar__date")
-        if date_cell:
-            raw_date = clean(date_cell.get_text(" ", strip=True))
-            parsed = parse_ff_date(raw_date, month_date.year)
-            if parsed:
-                current_day = parsed
-        if current_day is None or current_day.month != month_date.month:
-            continue
-        title = clean((row.select_one(".calendar__event-title") or row).get_text(" ", strip=True))
-        currency = clean((row.select_one(".calendar__currency") or row).get_text(" ", strip=True))
-        impact_el = row.select_one(".calendar__impact span")
-        impact = clean(" ".join(impact_el.get("class", [])) if impact_el else "")
-        impact = "high" if "red" in impact.lower() else ("medium" if "ora" in impact.lower() else ("low" if "yel" in impact.lower() else "low"))
-        time_text = clean((row.select_one(".calendar__time") or row).get_text(" ", strip=True))
-        actual = clean((row.select_one(".calendar__actual") or row).get_text(" ", strip=True))
-        forecast = clean((row.select_one(".calendar__forecast") or row).get_text(" ", strip=True))
-        previous = clean((row.select_one(".calendar__previous") or row).get_text(" ", strip=True))
-        if not title or title.lower() == "tentative":
-            continue
-        all_day = time_text.lower() in ("all day", "day", "")
-        event_dt = datetime.combine(current_day, datetime.min.time(), calendar_tz) if all_day else parse_ff_time(current_day, time_text, calendar_tz)
-        if not event_dt:
-            continue
-        events.append({
-            "date": current_day.isoformat(), "datetime_utc": event_dt.astimezone(ZoneInfo("UTC")).isoformat(),
-            "datetime_kabul": event_dt.astimezone(KABUL).isoformat(), "title": title,
-            "currency": currency, "impact": impact, "actual": actual, "forecast": forecast,
-            "previous": previous, "all_day": all_day, "source": url
-        })
-    # Some calendar pages render repeated event rows without date cells; current_day handles that.
-    unique = {}
-    for e in events:
-        unique[(e["datetime_utc"], e["currency"], e["title"])] = e
-    return sorted(unique.values(), key=lambda x: x["datetime_utc"])
+        return _parse_ff_week_json(month_date)
+    except Exception as fallback_error:
+        raise requests.exceptions.RequestException(
+            f"Forex Factory HTML failed ({last_error}); weekly export fallback failed ({fallback_error})"
+        ) from fallback_error
 
 def parse_ff_date(text, year):
     text = clean(text)
