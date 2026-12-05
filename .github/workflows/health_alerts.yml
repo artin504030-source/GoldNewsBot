@@ -53,7 +53,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
-          ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
+          ALERT_CHAT_ID: ${{ secrets.CHANNEL_ID || secrets.ALERT_CHAT_ID }}
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch') }}
         run: python monitor_health.py
 
