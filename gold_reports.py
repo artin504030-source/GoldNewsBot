@@ -705,30 +705,53 @@ def monitor_events(events, state, now):
             send_telegram(msg)
             state["post_sent"][key] = now.isoformat()
 
+def fetch_calendar_for_run(now, mode):
+    try:
+        events = (get_week_calendar_events(now.date(), days_ahead=7)
+                  if mode == "daily" and now.weekday() == 6
+                  else get_calendar(now.date()))
+        return events, True
+    except requests.exceptions.RequestException as exc:
+        # Forex Factory may temporarily reject cloud runners (for example HTTP 403).
+        # Keep session notices alive, but never publish an empty/stale economic calendar.
+        print(f"WARNING: Forex Factory calendar unavailable; event reporting is paused for this run: {exc}")
+        return [], False
+
+
 def main():
     if not TOKEN or not CHAT_IDS:
-        raise RuntimeError("Configure GOLD_REPORTS_BOT_TOKEN, CHANNEL_ID, and NEWS_CHANNEL_ID GitHub secrets.")
+        raise RuntimeError("Configure GOLD_REPORTS_BOT_TOKEN and CHANNEL_ID GitHub secrets.")
     now = now_kabul()
     mode = os.environ.get("REPORTS_MODE", "monitor")
-    events = (get_week_calendar_events(now.date(), days_ahead=7)
-              if mode == "daily" and now.weekday() == 6
-              else get_calendar(now.date()))
+    events, calendar_available = fetch_calendar_for_run(now, mode)
     state = load_state()
     holiday_data = fetch_public_holidays(state, now)
     if mode == "daily":
         publish_session_schedule(state, now, holiday_data, events)
-        publish_scheduled_report(events, state, now, holiday_data)
+        if calendar_available:
+            publish_scheduled_report(events, state, now, holiday_data)
+        else:
+            print("Daily economic calendar skipped; session schedule was still processed.")
     elif mode == "resend":
+        if not calendar_available:
+            raise RuntimeError("Forex Factory calendar unavailable; refusing to resend an empty report.")
         # Explicit manual resend bypasses only the report deduplication guard.
         publish_scheduled_report(events, state, now, holiday_data, force=True)
     elif mode == "sessions":
         publish_session_schedule(state, now, holiday_data, events)
     elif mode == "test_news":
+        if not calendar_available:
+            raise RuntimeError("Forex Factory calendar unavailable; cannot build a valid test report.")
         send_telegram(test_news_message(events))
     elif mode == "test_pre_news":
+        if not calendar_available:
+            raise RuntimeError("Forex Factory calendar unavailable; cannot build a valid pre-release test.")
         send_telegram(test_pre_news_message(events, now))
     else:
-        monitor_events(events, state, now)
+        if calendar_available:
+            monitor_events(events, state, now)
+        else:
+            print("Economic event monitoring skipped; session boundary monitoring will continue.")
         monitor_session_boundaries(state, now, holiday_data, events)
     save_state(state)
 
