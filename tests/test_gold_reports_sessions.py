@@ -2,7 +2,6 @@ import sys
 import types
 import unittest
 
-import gold_reports
 from datetime import datetime
 from unittest.mock import patch
 
@@ -15,7 +14,7 @@ except ImportError:
     stub.BeautifulSoup = lambda *args, **kwargs: None
     sys.modules["bs4"] = stub
 
-from gold_reports import KABUL, session_status_text, monitor_session_boundaries, SESSION_BOUNDARY_GRACE
+from gold_reports import KABUL, session_status_text, monitor_session_boundaries, SESSION_BOUNDARY_GRACE, fetch_calendar_for_run
 
 
 class GoldReportsSessionTests(unittest.TestCase):
@@ -50,7 +49,7 @@ class GoldReportsSessionTests(unittest.TestCase):
         from requests.exceptions import HTTPError
         now = datetime(2026, 12, 5, 9, 0, tzinfo=KABUL)
         with patch("gold_reports.get_calendar", side_effect=HTTPError("403 Client Error")):
-            events, available = gold_reports.fetch_calendar_for_run(now, "monitor")
+            events, available = fetch_calendar_for_run(now, "monitor")
         self.assertEqual(events, [])
         self.assertFalse(available)
 
