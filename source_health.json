@@ -1,100 +1,100 @@
 {
   "sources": {
     "Federal Reserve": {
-      "success_count": 5020,
-      "failure_count": 27,
+      "success_count": 5021,
+      "failure_count": 28,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T13:58:49.499894+00:00",
+      "last_checked_utc": "2026-12-05T14:01:20.066312+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T13:58:38.008325+00:00",
-      "last_failure_utc": "2026-12-05T13:58:49.499894+00:00"
+      "last_success_utc": "2026-12-05T14:01:09.293594+00:00",
+      "last_failure_utc": "2026-12-05T14:01:20.066312+00:00"
     },
     "BLS": {
-      "success_count": 5025,
+      "success_count": 5026,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T13:58:49.567077+00:00",
+      "last_checked_utc": "2026-12-05T14:01:20.176879+00:00",
       "last_entries_count": 1,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T13:58:49.567077+00:00"
+      "last_success_utc": "2026-12-05T14:01:20.176879+00:00"
     },
     "BEA": {
-      "success_count": 5020,
+      "success_count": 5021,
       "failure_count": 5,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T13:58:49.686037+00:00",
+      "last_checked_utc": "2026-12-05T14:01:20.408388+00:00",
       "last_entries_count": 51,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T13:58:49.686037+00:00",
+      "last_success_utc": "2026-12-05T14:01:20.408388+00:00",
       "last_failure_utc": "2026-11-27T13:25:28.751087+00:00"
     },
     "European Central Bank": {
-      "success_count": 5024,
-      "failure_count": 22,
+      "success_count": 5025,
+      "failure_count": 23,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T14:00:10.666502+00:00",
+      "last_checked_utc": "2026-12-05T14:02:48.529803+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T13:59:18.441200+00:00",
-      "last_failure_utc": "2026-12-05T14:00:10.666502+00:00"
+      "last_success_utc": "2026-12-05T14:01:52.844350+00:00",
+      "last_failure_utc": "2026-12-05T14:02:48.529803+00:00"
     },
     "Eurostat": {
-      "success_count": 3284,
+      "success_count": 3285,
       "failure_count": 11,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T14:00:11.044483+00:00",
+      "last_checked_utc": "2026-12-05T14:02:49.677135+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T14:00:11.044483+00:00",
+      "last_success_utc": "2026-12-05T14:02:49.677135+00:00",
       "last_failure_utc": "2026-12-03T10:41:43.591116+00:00"
     },
     "Bank of England": {
-      "success_count": 5024,
+      "success_count": 5025,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T14:00:11.292702+00:00",
+      "last_checked_utc": "2026-12-05T14:02:49.825264+00:00",
       "last_entries_count": 50,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T14:00:11.292702+00:00"
+      "last_success_utc": "2026-12-05T14:02:49.825264+00:00"
     },
     "Bank of Japan": {
-      "success_count": 5024,
+      "success_count": 5025,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T14:00:11.616701+00:00",
+      "last_checked_utc": "2026-12-05T14:02:50.073786+00:00",
       "last_entries_count": 46,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T14:00:11.616701+00:00"
+      "last_success_utc": "2026-12-05T14:02:50.073786+00:00"
     },
     "Gold Market": {
-      "success_count": 1248,
-      "failure_count": 45,
+      "success_count": 1249,
+      "failure_count": 46,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T14:00:19.383365+00:00",
+      "last_checked_utc": "2026-12-05T14:03:10.117356+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T14:00:12.115195+00:00",
-      "last_failure_utc": "2026-12-05T14:00:19.383365+00:00"
+      "last_success_utc": "2026-12-05T14:02:50.533429+00:00",
+      "last_failure_utc": "2026-12-05T14:03:10.117356+00:00"
     },
     "Economic Reports": {
-      "success_count": 4913,
-      "failure_count": 97,
+      "success_count": 4914,
+      "failure_count": 98,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T14:00:41.235886+00:00",
+      "last_checked_utc": "2026-12-05T14:03:36.800648+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T14:00:34.957722+00:00",
-      "last_failure_utc": "2026-12-05T14:00:41.235886+00:00"
+      "last_success_utc": "2026-12-05T14:03:30.522182+00:00",
+      "last_failure_utc": "2026-12-05T14:03:36.800648+00:00"
     },
     "Geopolitical News": {
       "success_count": 4810,
@@ -152,105 +152,105 @@
       "last_failure_utc": "2026-12-04T05:58:53.912450+00:00"
     },
     "Forex and Central Banks": {
-      "success_count": 1221,
-      "failure_count": 43,
+      "success_count": 1222,
+      "failure_count": 44,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T14:00:34.422501+00:00",
+      "last_checked_utc": "2026-12-05T14:03:30.003940+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T14:00:19.845141+00:00",
-      "last_failure_utc": "2026-12-05T14:00:34.422501+00:00"
+      "last_success_utc": "2026-12-05T14:03:10.732236+00:00",
+      "last_failure_utc": "2026-12-05T14:03:30.003940+00:00"
     },
     "Oil and Energy": {
-      "success_count": 1180,
-      "failure_count": 47,
+      "success_count": 1181,
+      "failure_count": 48,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T14:00:56.799458+00:00",
+      "last_checked_utc": "2026-12-05T14:03:55.954961+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T14:00:41.867624+00:00",
-      "last_failure_utc": "2026-12-05T14:00:56.799458+00:00"
+      "last_success_utc": "2026-12-05T14:03:37.311765+00:00",
+      "last_failure_utc": "2026-12-05T14:03:55.954961+00:00"
     },
     "China and Global Markets": {
-      "success_count": 936,
+      "success_count": 937,
       "failure_count": 21,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T14:00:57.443772+00:00",
+      "last_checked_utc": "2026-12-05T14:03:56.612520+00:00",
       "last_entries_count": 100,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T14:00:57.443772+00:00",
+      "last_success_utc": "2026-12-05T14:03:56.612520+00:00",
       "last_failure_utc": "2026-12-04T00:07:24.114900+00:00"
     },
     "Google News — US Official Economic Releases": {
-      "success_count": 738,
-      "failure_count": 35,
+      "success_count": 739,
+      "failure_count": 36,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T13:59:00.446362+00:00",
+      "last_checked_utc": "2026-12-05T14:01:31.954154+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T13:58:50.260635+00:00",
-      "last_failure_utc": "2026-12-05T13:59:00.446362+00:00"
+      "last_success_utc": "2026-12-05T14:01:20.860835+00:00",
+      "last_failure_utc": "2026-12-05T14:01:31.954154+00:00"
     },
     "Google News — US Economic Expectations": {
-      "success_count": 738,
+      "success_count": 739,
       "failure_count": 13,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T13:59:00.779627+00:00",
-      "last_entries_count": 24,
+      "last_checked_utc": "2026-12-05T14:01:32.301717+00:00",
+      "last_entries_count": 25,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T13:59:00.779627+00:00",
+      "last_success_utc": "2026-12-05T14:01:32.301717+00:00",
       "last_failure_utc": "2026-12-05T12:51:14.166442+00:00"
     },
     "Google News — Europe Official Economic Releases": {
-      "success_count": 2660,
-      "failure_count": 71,
+      "success_count": 2661,
+      "failure_count": 72,
       "last_status": "failure",
-      "last_checked_utc": "2026-12-05T13:59:16.913093+00:00",
+      "last_checked_utc": "2026-12-05T14:01:47.362810+00:00",
       "last_entries_count": 0,
       "last_mode": "regular",
       "last_error": "400 Client Error: Bad Request for url: https://api.telegram.org/bot9093225331:AAGFNLmivdjtEsdsiWAoeKZDse7y5S8rtLg/sendMessage",
-      "last_success_utc": "2026-12-05T13:59:01.366165+00:00",
-      "last_failure_utc": "2026-12-05T13:59:16.913093+00:00"
+      "last_success_utc": "2026-12-05T14:01:32.836848+00:00",
+      "last_failure_utc": "2026-12-05T14:01:47.362810+00:00"
     },
     "Google News — Asia Official Economic Releases": {
-      "success_count": 2660,
+      "success_count": 2661,
       "failure_count": 48,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T13:59:17.679879+00:00",
+      "last_checked_utc": "2026-12-05T14:01:52.101696+00:00",
       "last_entries_count": 100,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T13:59:17.679879+00:00",
+      "last_success_utc": "2026-12-05T14:01:52.101696+00:00",
       "last_failure_utc": "2026-12-05T12:52:32.451906+00:00"
     },
     "Google News — Europe Economic Expectations": {
-      "success_count": 735,
+      "success_count": 736,
       "failure_count": 14,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T13:59:17.229719+00:00",
+      "last_checked_utc": "2026-12-05T14:01:51.661583+00:00",
       "last_entries_count": 2,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T13:59:17.229719+00:00",
+      "last_success_utc": "2026-12-05T14:01:51.661583+00:00",
       "last_failure_utc": "2026-12-05T12:52:10.624415+00:00"
     },
     "Google News — Asia Economic Expectations": {
-      "success_count": 733,
+      "success_count": 734,
       "failure_count": 16,
       "last_status": "success",
-      "last_checked_utc": "2026-12-05T13:59:17.988069+00:00",
+      "last_checked_utc": "2026-12-05T14:01:52.487997+00:00",
       "last_entries_count": 2,
       "last_mode": "regular",
       "last_error": null,
-      "last_success_utc": "2026-12-05T13:59:17.988069+00:00",
+      "last_success_utc": "2026-12-05T14:01:52.487997+00:00",
       "last_failure_utc": "2026-12-05T12:53:00.651718+00:00"
     }
   },
-  "updated_at_utc": "2026-12-05T14:00:57.443772+00:00",
+  "updated_at_utc": "2026-12-05T14:03:56.612520+00:00",
   "last_mode": "regular"
 }
