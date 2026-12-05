@@ -910,6 +910,27 @@ def main():
     mode = os.environ.get("REPORTS_MODE", "monitor")
     events, calendar_available = fetch_calendar_for_run(now, mode)
     state = load_state()
+    if mode == "check_sources":
+        if not calendar_available:
+            raise RuntimeError("No calendar provider returned fresh, parseable data.")
+        source_counts = {}
+        for event in events:
+            name = calendar_source_name(event)
+            source_counts[name] = source_counts.get(name, 0) + 1
+        print("Calendar source health check passed; no Telegram messages were sent.")
+        print(f"Events returned: {len(events)}")
+        for name, count in sorted(source_counts.items()):
+            print(f"Provider: {name} | events: {count}")
+        print("Upcoming high-impact events:")
+        now_utc = now.astimezone(ZoneInfo("UTC"))
+        upcoming = [
+            event for event in events
+            if event.get("impact") == "high"
+            and datetime.fromisoformat(event["datetime_utc"]) >= now_utc
+        ]
+        for event in sorted(upcoming, key=lambda item: item["datetime_utc"])[:5]:
+            print(f"- {event['datetime_utc']} | {event['currency']} | {event['title']}")
+        return
     holiday_data = fetch_public_holidays(state, now)
     if mode == "daily":
         publish_session_schedule(state, now, holiday_data, events)
