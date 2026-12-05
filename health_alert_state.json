@@ -1,16 +1,44 @@
 {
   "active_alerts": {
     "source:Gold Market": {
-      "fingerprint": "2026-12-05T14:03:10.117356+00:00",
-      "sent_at_utc": "2026-12-05T14:06:06.724811+00:00"
+      "fingerprint": "2026-12-05T14:17:43.311169+00:00",
+      "sent_at_utc": "2026-12-05T14:19:20.247912+00:00"
     },
     "source:Forex and Central Banks": {
-      "fingerprint": "2026-12-05T14:03:30.003940+00:00",
-      "sent_at_utc": "2026-12-05T14:06:07.294571+00:00"
+      "fingerprint": "2026-12-05T14:17:59.976864+00:00",
+      "sent_at_utc": "2026-12-05T14:19:24.852591+00:00"
     },
     "workflow:Gold Priced-In Analyst:stale": {
       "fingerprint": "47526157534",
       "sent_at_utc": "2026-12-05T14:06:06.201080+00:00"
+    },
+    "workflow:Gold Reports Bot:stale": {
+      "fingerprint": "47526128116",
+      "sent_at_utc": "2026-12-05T14:19:17.423971+00:00"
+    },
+    "source:Federal Reserve": {
+      "fingerprint": "2026-12-05T14:15:49.568463+00:00",
+      "sent_at_utc": "2026-12-05T14:19:18.759370+00:00"
+    },
+    "source:European Central Bank": {
+      "fingerprint": "2026-12-05T14:17:28.462609+00:00",
+      "sent_at_utc": "2026-12-05T14:19:19.527984+00:00"
+    },
+    "source:Economic Reports": {
+      "fingerprint": "2026-12-05T14:18:07.081079+00:00",
+      "sent_at_utc": "2026-12-05T14:19:20.982078+00:00"
+    },
+    "source:Oil and Energy": {
+      "fingerprint": "2026-12-05T14:18:28.909422+00:00",
+      "sent_at_utc": "2026-12-05T14:19:25.685536+00:00"
+    },
+    "source:Google News — US Official Economic Releases": {
+      "fingerprint": "2026-12-05T14:16:01.168933+00:00",
+      "sent_at_utc": "2026-12-05T14:19:26.559123+00:00"
+    },
+    "source:Google News — Europe Official Economic Releases": {
+      "fingerprint": "2026-12-05T14:16:39.057489+00:00",
+      "sent_at_utc": "2026-12-05T14:19:27.268610+00:00"
     }
   }
 }
