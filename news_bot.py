@@ -522,10 +522,10 @@ def main():
                 if not is_relevant(title, summary):
                     seen.add(uid); save_seen(seen)
                     print("Filtered irrelevant news:", title); continue
-                importance = detect_importance(title, summary)
-                if importance not in {"زیاد", "متوسط"}:
+                if not is_important_economic_news(title, summary):
                     seen.add(uid); save_seen(seen)
                     print("Filtered low-importance news:", title); continue
+                importance = detect_importance(title, summary)
                 assessment = score_breaking_news(title, summary, source=source)
                 if BREAKING_ONLY and assessment["score"] < assessment["threshold"]: continue
                 published_dt = entry_datetime(entry)
