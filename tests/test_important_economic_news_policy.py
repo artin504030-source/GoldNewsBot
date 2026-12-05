@@ -9,7 +9,7 @@ from news_bot import detect_importance, is_important_economic_news, is_relevant
 
 class ImportantEconomicNewsPolicyTests(unittest.TestCase):
     def test_high_impact_us_data_is_kept(self):
-        self.assertEqual(detect_importance("US CPI report surprises markets"), "زیاد")
+        self.assertEqual(detect_importance("US CPI report surprises markets", ""), "زیاد")
         self.assertTrue(is_important_economic_news("US CPI report surprises markets"))
 
     def test_medium_importance_central_bank_news_is_kept(self):
