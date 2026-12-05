@@ -44,7 +44,7 @@ class GoldReportsFallbackTests(unittest.TestCase):
         self.assertEqual(event["impact"], "high")
         self.assertEqual(event["forecast"], "0.3%")
         self.assertEqual(event["datetime_kabul"], "2026-12-08T18:00:00+04:30")
-        self.assertEqual(event["source_scope"], "independent_fallback")
+        self.assertEqual(event["source_scope"], "provider_fallback")
 
     def test_stale_fallback_data_is_rejected(self):
         payload = {
@@ -60,7 +60,7 @@ class GoldReportsFallbackTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 gold_reports.get_showmytrades_calendar()
 
-    def test_forex_factory_failure_uses_independent_fallback(self):
+    def test_forex_factory_failure_uses_provider_fallback(self):
         sample = [{
             "date": "2026-12-08",
             "datetime_utc": "2026-12-08T13:30:00+00:00",
@@ -73,7 +73,7 @@ class GoldReportsFallbackTests(unittest.TestCase):
             "previous": "0.2%",
             "all_day": False,
             "source_name": "ShowMyTrades",
-            "source_scope": "independent_fallback",
+            "source_scope": "provider_fallback",
         }]
         with patch.object(gold_reports, "get_calendar", side_effect=requests.exceptions.HTTPError("403")), \
              patch.object(gold_reports, "get_showmytrades_calendar", return_value=sample):
