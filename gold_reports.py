@@ -759,6 +759,7 @@ def report_message(events, heading, period, now, holiday_data, all_events):
         f"📚 <b>{heading}</b>",
         f"📆 دوره گزارش: <code>{period}</code>",
         f"📌 تعداد رویدادها: <b>{len(events)}</b> | منتشرشده: <b>{published}</b> | باقی‌مانده: <b>{pending}</b>",
+        *([f"🛰 منبع تقویم: <b>{html.escape(calendar_source_name(events[0]))}</b>"] if events else []),
         "",
     ]
     if not events:
