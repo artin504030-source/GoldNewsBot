@@ -252,6 +252,7 @@ def _parse_ff_week_json(month_date):
                 "previous": clean(item.get("previous", "")),
                 "all_day": impact_raw == "holiday",
                 "source": FF_WEEK_JSON,
+                "source_name": "Forex Factory",
                 "source_scope": "current_week_export",
             })
         except (TypeError, ValueError, KeyError):
@@ -326,7 +327,7 @@ def get_calendar(month_date=None):
                     "date": current_day.isoformat(), "datetime_utc": event_dt.astimezone(ZoneInfo("UTC")).isoformat(),
                     "datetime_kabul": event_dt.astimezone(KABUL).isoformat(), "title": title,
                     "currency": currency, "impact": impact, "actual": actual, "forecast": forecast,
-                    "previous": previous, "all_day": all_day, "source": url, "source_scope": "monthly_html"
+                    "previous": previous, "all_day": all_day, "source": url, "source_name": "Forex Factory", "source_scope": "monthly_html"
                 })
             if not events:
                 raise RuntimeError(f"Forex Factory returned no parseable events for {month_arg}.")
@@ -346,6 +347,82 @@ def get_calendar(month_date=None):
         raise requests.exceptions.RequestException(
             f"Forex Factory HTML failed ({last_error}); weekly export fallback failed ({fallback_error})"
         ) from fallback_error
+
+
+SHOWMYTRADES_URL = "https://showmytrades.com/api/public/calendar/v1"
+
+def get_showmytrades_calendar(days=30):
+    """Independent fallback calendar used only when Forex Factory is unavailable."""
+    params = {
+        "currency": "USD,EUR,GBP,JPY,AUD,NZD,CAD,CHF,CNY",
+        "impact": "all",
+        "days": min(max(int(days), 1), 30),
+        "format": "json",
+    }
+    response = requests.get(SHOWMYTRADES_URL, params=params, headers=UA, timeout=25)
+    response.raise_for_status()
+    payload = response.json()
+    raw_events = payload.get("events") if isinstance(payload, dict) else None
+    if not isinstance(raw_events, list) or not raw_events:
+        raise RuntimeError("ShowMyTrades returned an empty or invalid event list.")
+
+    generated = payload.get("generated_at")
+    if not generated:
+        raise RuntimeError("ShowMyTrades response has no generated_at timestamp.")
+    generated_dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
+    if generated_dt.tzinfo is None:
+        generated_dt = generated_dt.replace(tzinfo=ZoneInfo("UTC"))
+    age_seconds = (datetime.now(ZoneInfo("UTC")) - generated_dt.astimezone(ZoneInfo("UTC"))).total_seconds()
+    if age_seconds < -300 or age_seconds > 2 * 3600:
+        raise RuntimeError(f"ShowMyTrades data is stale or has an invalid timestamp (age={int(age_seconds)}s).")
+
+    events = []
+    for item in raw_events:
+        try:
+            raw_time = item.get("time") or ""
+            event_dt = datetime.fromisoformat(raw_time.replace("Z", "+00:00"))
+            if event_dt.tzinfo is None:
+                event_dt = event_dt.replace(tzinfo=ZoneInfo("UTC"))
+            event_utc = event_dt.astimezone(ZoneInfo("UTC"))
+            event_kabul = event_utc.astimezone(KABUL)
+            title = clean(item.get("title", ""))
+            currency = clean(item.get("currency", "")).upper()
+            impact_raw = clean(item.get("impact", "")).lower()
+            if not title or not currency or impact_raw not in ("high", "medium", "low", "holiday"):
+                continue
+            events.append({
+                "date": event_kabul.date().isoformat(),
+                "datetime_utc": event_utc.isoformat(),
+                "datetime_kabul": event_kabul.isoformat(),
+                "title": title,
+                "currency": currency,
+                "impact": "low" if impact_raw == "holiday" else impact_raw,
+                "actual": clean(item.get("actual", "")),
+                "forecast": clean(item.get("forecast", "")),
+                "previous": clean(item.get("previous", "")),
+                "all_day": impact_raw == "holiday",
+                "source": SHOWMYTRADES_URL,
+                "source_name": "ShowMyTrades",
+                "source_scope": "independent_fallback",
+                "source_confidence": clean(item.get("confidence", "")),
+                "status": clean(item.get("status", "scheduled")),
+                "event_id": clean(item.get("id", "")),
+            })
+        except (TypeError, ValueError, KeyError):
+            continue
+
+    if not events:
+        raise RuntimeError("ShowMyTrades returned no parseable economic events.")
+    print(
+        "Using independent ShowMyTrades fallback | "
+        f"generated_at={generated} | events={len(events)} | "
+        f"window={min(e['date'] for e in events)}..{max(e['date'] for e in events)}"
+    )
+    return sorted(events, key=lambda event: event["datetime_utc"])
+
+
+def calendar_source_name(event):
+    return event.get("source_name") or "Forex Factory"
 
 def parse_ff_date(text, year):
     text = clean(text)
@@ -495,8 +572,9 @@ def event_message(event, pre=True):
         "🗓 <b>پیش‌تحلیل رویداد اقتصادی</b>" if pre else "📊 <b>نتیجه رویداد اقتصادی</b>",
         f"🌍 <b>{html.escape(event['currency'])} | {html.escape(event['title'])}</b>",
         f"🕘 زمان کابل: <code>{when}</code>",
-        f"اهمیت در Forex Factory: {html.escape(event['impact'])}",
-        f"پیش‌بینی عددی Forex Factory: <b>{html.escape(event['forecast'] or 'در دسترس نیست')}</b>",
+        f"منبع تقویم: {html.escape(calendar_source_name(event))}",
+        f"اهمیت: {html.escape(event['impact'])}",
+        f"پیش‌بینی عددی: <b>{html.escape(event['forecast'] or 'در دسترس نیست')}</b>",
         f"عدد قبلی: {html.escape(event['previous'] or 'در دسترس نیست')}",
     ]
     if pre:
@@ -504,7 +582,7 @@ def event_message(event, pre=True):
             "", "<b>انتظار و دیدگاه تحلیل‌گران</b>",
             html.escape(bias),
             f"جهت غالب برداشت‌شده از گزارش‌ها: <b>{html.escape(label)}</b>",
-            "توجه: رأی‌ها بر اساس ناشر/دامنه مستقل شمرده شده‌اند؛ بازنشرهای یک ناشر رأی جداگانه نیستند. این اجماع رسمی عددی نیست؛ پیش‌بینی عددی همان مقدار Forex Factory است.",
+            "توجه: رأی‌ها بر اساس ناشر/دامنه مستقل شمرده شده‌اند؛ بازنشرهای یک ناشر رأی جداگانه نیستند. این اجماع رسمی عددی نیست؛ پیش‌بینی عددی از منبع تقویم انتخاب‌شده گرفته شده است.",
             "", "<b>سه سناریوی قبل از انتشار</b>",
             f"• مطابق پیش‌بینی: {html.escape(impacts[1])}",
             f"• بالاتر/قوی‌تر از پیش‌بینی: {html.escape(impacts[0])}",
@@ -533,7 +611,7 @@ def event_message(event, pre=True):
     if not articles:
         lines.append("برای این رویداد گزارش تحلیلی قابل استناد پیدا نشد؛ بنابراین نظر تحلیل‌گران یا تطابق آن با نتیجه اعلام نمی‌شود.")
     lines += [
-        "", "<i>منبع خود رویداد و ارقام: Forex Factory. منابع دیگر فقط برای دیدگاه و تحلیل تکمیلی استفاده می‌شوند. این گزارش توصیه معاملاتی نیست.</i>",
+        "", f"<i>منبع رویداد و ارقام: {html.escape(calendar_source_name(event))}. منابع دیگر فقط برای دیدگاه و تحلیل تکمیلی استفاده می‌شوند. این گزارش توصیه معاملاتی نیست.</i>",
         "", "<b>Gold Admin</b>", "<b>Reports Admin</b>"
     ]
     return "\n".join(lines)
@@ -567,7 +645,7 @@ def test_news_message(events):
         f"📌 <b>رویداد:</b> {html.escape(title_fa)}",
         f"🌍 <b>کشور / ارز:</b> ژاپن / {html.escape(event['currency'])}",
         f"📅 <b>تاریخ و ساعت انتشار:</b> <code>{when}</code> (کابل)",
-        f"⚠️ <b>اهمیت در Forex Factory:</b> {impact_fa}",
+        f"⚠️ <b>اهمیت در {html.escape(calendar_source_name(event))}:</b> {impact_fa}",
         f"📊 <b>عدد واقعی:</b> {html.escape(event['actual'] or 'هنوز منتشر نشده')}",
         f"🔮 <b>پیش‌بینی:</b> {html.escape(event['forecast'] or 'در تقویم ثبت نشده')}",
         f"📚 <b>عدد قبلی:</b> {html.escape(event['previous'] or 'در تقویم ثبت نشده')}",
@@ -583,7 +661,7 @@ def test_news_message(events):
         "• <b>DXY:</b> برای سنجش واکنش هم‌زمان دلار و اثر آن بر طلا زیر نظر گرفته شود.",
         "",
         "<b>جمع‌بندی:</b> این رویداد به‌تنهایی جهت قطعی طلا را تعیین نمی‌کند. واکنش واقعی بازار و داده‌های هم‌زمان باید بررسی شوند.",
-        '🔗 <b>منبع رویداد:</b> <a href="https://www.forexfactory.com/calendar">تقویم اقتصادی Forex Factory</a>',
+        '🔗 <b>منبع رویداد:</b> <a href="https://showmytrades.com/tools/economic-calendar">تقویم اقتصادی {html.escape(calendar_source_name(event))}</a>',
         "",
         "<i>این پیام صرفاً آزمایشی است و توصیه یا سیگنال معاملاتی نیست.</i>",
         "",
@@ -804,14 +882,24 @@ def fetch_calendar_for_run(now, mode):
         if mode == "daily" and now.weekday() == 5 and any(
             event.get("source_scope") == "current_week_export" for event in events
         ):
-            print("Forex Factory monthly HTML is unavailable and its weekly export cannot support a full-month report.")
-            return [], False
+            raise requests.exceptions.RequestException(
+                "Forex Factory weekly export cannot support the full-month report."
+            )
+        print("Gold Reports calendar source: Forex Factory")
         return events, True
-    except requests.exceptions.RequestException as exc:
-        # Forex Factory may temporarily reject cloud runners (for example HTTP 403).
-        # Keep session notices alive, but never publish an empty/stale economic calendar.
-        print(f"WARNING: Forex Factory calendar unavailable; event reporting is paused for this run: {exc}")
-        return [], False
+    except Exception as ff_exc:
+        print(f"Forex Factory unavailable; trying independent ShowMyTrades calendar: {ff_exc}", file=sys.stderr)
+        try:
+            events = get_showmytrades_calendar(days=30)
+            print("Gold Reports calendar source: ShowMyTrades (fallback)")
+            return events, True
+        except Exception as alt_exc:
+            print(
+                "WARNING: both economic calendar sources are unavailable; "
+                f"Forex Factory={ff_exc}; ShowMyTrades={alt_exc}",
+                file=sys.stderr
+            )
+            return [], False
 
 
 def main():
