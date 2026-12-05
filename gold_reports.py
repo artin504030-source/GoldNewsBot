@@ -331,7 +331,7 @@ def get_calendar(month_date=None):
             if not events:
                 raise RuntimeError(f"Forex Factory returned no parseable events for {month_arg}.")
             return sorted(events, key=lambda x: x["datetime_utc"])
-        except requests.exceptions.RequestException as exc:
+        except Exception as exc:
             last_error = exc
             if attempt == 0:
                 time.sleep(1.5)
