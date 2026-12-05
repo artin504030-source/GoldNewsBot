@@ -639,6 +639,12 @@ def test_news_message(events):
     when = datetime.fromisoformat(event["datetime_kabul"]).strftime("%Y-%m-%d %H:%M")
     impact_fa = {"high": "زیاد", "medium": "متوسط", "low": "کم"}.get(event["impact"], "نامشخص")
     title_fa = "شاخص قیمت مصرف‌کننده هسته‌ای توکیو (سالانه)" if "tokyo core cpi" in event["title"].lower() else event["title"]
+    source_name = calendar_source_name(event)
+    source_url = (
+        "https://showmytrades.com/tools/economic-calendar"
+        if source_name == "ShowMyTrades"
+        else "https://www.forexfactory.com/calendar"
+    )
     lines = [
         "🧪 <b>پیام آزمایشی رویداد اقتصادی | Gold Reports</b>",
         "",
@@ -661,7 +667,7 @@ def test_news_message(events):
         "• <b>DXY:</b> برای سنجش واکنش هم‌زمان دلار و اثر آن بر طلا زیر نظر گرفته شود.",
         "",
         "<b>جمع‌بندی:</b> این رویداد به‌تنهایی جهت قطعی طلا را تعیین نمی‌کند. واکنش واقعی بازار و داده‌های هم‌زمان باید بررسی شوند.",
-        '🔗 <b>منبع رویداد:</b> <a href="https://showmytrades.com/tools/economic-calendar">تقویم اقتصادی {html.escape(calendar_source_name(event))}</a>',
+        '🔗 <b>منبع رویداد:</b> <a href="{html.escape(source_url, quote=True)}">تقویم اقتصادی {html.escape(source_name)}</a>',
         "",
         "<i>این پیام صرفاً آزمایشی است و توصیه یا سیگنال معاملاتی نیست.</i>",
         "",
