@@ -1,6 +1,8 @@
 import sys
 import types
 import unittest
+
+import gold_reports
 from datetime import datetime
 from unittest.mock import patch
 
