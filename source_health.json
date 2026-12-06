@@ -1,78 +1,78 @@
 {
   "sources": {
     "Federal Reserve": {
-      "success_count": 5367,
+      "success_count": 5368,
       "failure_count": 38,
       "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:21.080632+00:00",
+      "last_checked_utc": "2026-12-06T11:40:29.078431+00:00",
       "last_entries_count": 20,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-06T11:35:21.080632+00:00",
+      "last_success_utc": "2026-12-06T11:40:29.078431+00:00",
       "last_failure_utc": "2026-12-05T16:30:56.605275+00:00"
     },
     "BLS": {
-      "success_count": 5372,
+      "success_count": 5373,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:21.143006+00:00",
+      "last_checked_utc": "2026-12-06T11:40:29.156020+00:00",
       "last_entries_count": 1,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-06T11:35:21.143006+00:00"
+      "last_success_utc": "2026-12-06T11:40:29.156020+00:00"
     },
     "BEA": {
-      "success_count": 5367,
+      "success_count": 5368,
       "failure_count": 5,
       "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:21.240328+00:00",
+      "last_checked_utc": "2026-12-06T11:40:29.244899+00:00",
       "last_entries_count": 51,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-06T11:35:21.240328+00:00",
+      "last_success_utc": "2026-12-06T11:40:29.244899+00:00",
       "last_failure_utc": "2026-11-27T13:25:28.751087+00:00"
     },
     "European Central Bank": {
-      "success_count": 5370,
+      "success_count": 5371,
       "failure_count": 33,
       "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:24.085418+00:00",
+      "last_checked_utc": "2026-12-06T11:43:04.915777+00:00",
       "last_entries_count": 15,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-06T11:35:24.085418+00:00",
+      "last_success_utc": "2026-12-06T11:43:04.915777+00:00",
       "last_failure_utc": "2026-12-05T16:32:43.593974+00:00"
     },
     "Eurostat": {
-      "success_count": 3629,
+      "success_count": 3630,
       "failure_count": 11,
       "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:24.471688+00:00",
+      "last_checked_utc": "2026-12-06T11:43:05.268642+00:00",
       "last_entries_count": 0,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-06T11:35:24.471688+00:00",
+      "last_success_utc": "2026-12-06T11:43:05.268642+00:00",
       "last_failure_utc": "2026-12-03T10:41:43.591116+00:00"
     },
     "Bank of England": {
-      "success_count": 5369,
+      "success_count": 5370,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:24.761089+00:00",
+      "last_checked_utc": "2026-12-06T11:43:05.322036+00:00",
       "last_entries_count": 50,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-06T11:35:24.761089+00:00"
+      "last_success_utc": "2026-12-06T11:43:05.322036+00:00"
     },
     "Bank of Japan": {
-      "success_count": 5369,
+      "success_count": 5370,
       "failure_count": 0,
       "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:25.011261+00:00",
+      "last_checked_utc": "2026-12-06T11:43:05.611592+00:00",
       "last_entries_count": 43,
       "last_mode": "breaking",
       "last_error": null,
-      "last_success_utc": "2026-12-06T11:35:25.011261+00:00"
+      "last_success_utc": "2026-12-06T11:43:05.611592+00:00"
     },
     "Gold Market": {
       "success_count": 1335,
@@ -87,14 +87,14 @@
     },
     "Economic Reports": {
       "success_count": 5247,
-      "failure_count": 115,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:25.472626+00:00",
-      "last_entries_count": 100,
+      "failure_count": 116,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:43:32.120463+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=CPI+OR+PCE+OR+GDP+OR+NFP+OR+inflation+OR+interest+rates+OR+unemployment+OR+PMI&hl=en-US&gl=US&ceid=US:en",
       "last_success_utc": "2026-12-06T11:35:25.472626+00:00",
-      "last_failure_utc": "2026-12-06T09:13:41.992899+00:00"
+      "last_failure_utc": "2026-12-06T11:43:32.120463+00:00"
     },
     "Geopolitical News": {
       "success_count": 4810,
@@ -164,14 +164,14 @@
     },
     "Oil and Energy": {
       "success_count": 1512,
-      "failure_count": 65,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:25.991811+00:00",
-      "last_entries_count": 100,
+      "failure_count": 66,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:44:00.749199+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=crude+oil+OR+OPEC+OR+oil+prices+OR+natural+gas+OR+energy+markets&hl=en-US&gl=US&ceid=US:en",
       "last_success_utc": "2026-12-06T11:35:25.991811+00:00",
-      "last_failure_utc": "2026-12-06T09:14:07.816077+00:00"
+      "last_failure_utc": "2026-12-06T11:44:00.749199+00:00"
     },
     "China and Global Markets": {
       "success_count": 1009,
@@ -186,71 +186,71 @@
     },
     "Google News — US Official Economic Releases": {
       "success_count": 1078,
-      "failure_count": 53,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:21.730434+00:00",
-      "last_entries_count": 100,
+      "failure_count": 54,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:40:51.460408+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=(site%3Abls.gov+OR+site%3Abea.gov+OR+site%3Afederalreserve.gov)+CPI+OR+PCE+OR+GDP+OR+employment+OR+retail+sales+OR+interest+rates&hl=en-US&gl=US&ceid=US:en",
       "last_success_utc": "2026-12-06T11:35:21.730434+00:00",
-      "last_failure_utc": "2026-12-06T09:10:55.181590+00:00"
+      "last_failure_utc": "2026-12-06T11:40:51.460408+00:00"
     },
     "Google News — US Economic Expectations": {
       "success_count": 1078,
-      "failure_count": 20,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:22.031500+00:00",
-      "last_entries_count": 24,
+      "failure_count": 21,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:41:14.932043+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=US+economic+data+forecast+expectations+analysts+CPI+PCE+NFP+GDP+retail+sales+Federal+Reserve&hl=en-US&gl=US&ceid=US:en",
       "last_success_utc": "2026-12-06T11:35:22.031500+00:00",
-      "last_failure_utc": "2026-12-06T09:11:24.230076+00:00"
+      "last_failure_utc": "2026-12-06T11:41:14.932043+00:00"
     },
     "Google News — Europe Official Economic Releases": {
       "success_count": 3000,
-      "failure_count": 89,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:22.531494+00:00",
-      "last_entries_count": 100,
+      "failure_count": 90,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:41:41.985829+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=(site%3Aecb.europa.eu+OR+site%3Aec.europa.eu%2Feurostat+OR+site%3Aons.gov.uk+OR+site%3Abankofengland.co.uk)+HICP+OR+CPI+OR+GDP+OR+PMI+OR+employment+OR+interest+rates&hl=en&gl=GB&ceid=GB:en",
       "last_success_utc": "2026-12-06T11:35:22.531494+00:00",
-      "last_failure_utc": "2026-12-06T09:11:52.118356+00:00"
+      "last_failure_utc": "2026-12-06T11:41:41.985829+00:00"
     },
     "Google News — Asia Official Economic Releases": {
       "success_count": 2998,
-      "failure_count": 56,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:23.343521+00:00",
-      "last_entries_count": 100,
+      "failure_count": 57,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:42:39.362207+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=(site%3Aboj.or.jp+OR+site%3Astat.go.jp+OR+site%3Apbc.gov.cn+OR+site%3Astats.gov.cn+OR+site%3Ameti.go.jp)+CPI+OR+GDP+OR+PMI+OR+employment+OR+interest+rates+OR+trade&hl=en&gl=SG&ceid=SG:en",
       "last_success_utc": "2026-12-06T11:35:23.343521+00:00",
-      "last_failure_utc": "2026-12-06T09:12:46.214869+00:00"
+      "last_failure_utc": "2026-12-06T11:42:39.362207+00:00"
     },
     "Google News — Europe Economic Expectations": {
       "success_count": 1073,
-      "failure_count": 22,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:22.832545+00:00",
-      "last_entries_count": 2,
+      "failure_count": 23,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:42:12.420597+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=Eurozone+UK+economic+data+forecast+expectations+analysts+HICP+CPI+GDP+PMI+ECB+BoE&hl=en&gl=GB&ceid=GB:en",
       "last_success_utc": "2026-12-06T11:35:22.832545+00:00",
-      "last_failure_utc": "2026-12-06T09:12:19.892612+00:00"
+      "last_failure_utc": "2026-12-06T11:42:12.420597+00:00"
     },
     "Google News — Asia Economic Expectations": {
       "success_count": 1072,
-      "failure_count": 23,
-      "last_status": "success",
-      "last_checked_utc": "2026-12-06T11:35:23.670864+00:00",
-      "last_entries_count": 2,
+      "failure_count": 24,
+      "last_status": "failure",
+      "last_checked_utc": "2026-12-06T11:43:04.633053+00:00",
+      "last_entries_count": 0,
       "last_mode": "breaking",
-      "last_error": null,
+      "last_error": "503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=Japan+China+Asia+economic+data+forecast+expectations+analysts+CPI+GDP+PMI+BOJ+PBOC&hl=en&gl=SG&ceid=SG:en",
       "last_success_utc": "2026-12-06T11:35:23.670864+00:00",
-      "last_failure_utc": "2026-12-06T09:13:15.294581+00:00"
+      "last_failure_utc": "2026-12-06T11:43:04.633053+00:00"
     }
   },
-  "updated_at_utc": "2026-12-06T11:35:25.991811+00:00",
+  "updated_at_utc": "2026-12-06T11:44:00.749199+00:00",
   "last_mode": "breaking"
 }
