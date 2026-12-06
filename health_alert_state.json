@@ -1,3 +1,16 @@
 {
-  "active_alerts": {}
+  "active_alerts": {
+    "source:Gold Market": {
+      "fingerprint": "2026-12-06T21:33:51.773191+00:00",
+      "sent_at_utc": "2026-12-06T21:37:04.218474+00:00"
+    },
+    "source:Forex and Central Banks": {
+      "fingerprint": "2026-12-06T21:34:19.370593+00:00",
+      "sent_at_utc": "2026-12-06T21:37:05.145885+00:00"
+    },
+    "source:China and Global Markets": {
+      "fingerprint": "2026-12-06T21:35:36.507351+00:00",
+      "sent_at_utc": "2026-12-06T21:37:05.770968+00:00"
+    }
+  }
 }
