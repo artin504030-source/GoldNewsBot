@@ -387,7 +387,12 @@ def send_telegram(message):
             try:
                 response = requests.post(
                     API_URL,
-                    data={"chat_id": CHANNEL_ID, "text": part, "disable_web_page_preview": True},
+                    data={
+                        "chat_id": CHANNEL_ID,
+                        "text": part,
+                        "parse_mode": "HTML",
+                        "disable_web_page_preview": True,
+                    },
                     timeout=25,
                 )
                 try:
@@ -429,6 +434,12 @@ def send_telegram(message):
     return {"message_id": first_message_id, "chat_id": CHANNEL_ID}
 
 
+def _format_article_paragraphs(text):
+    """Keep publisher paragraph breaks while making the copy easier to read."""
+    paragraphs = [re.sub(r"\s+", " ", part).strip() for part in re.split(r"\n\s*\n|\n", str(text or ""))]
+    return "\n\n".join(html.escape(part, quote=False) for part in paragraphs if part)
+
+
 def make_message(source, entry):
     title = clean_text(entry.get("title", "بدون عنوان"))
     raw_summary = clean_text(entry.get("summary", ""))
@@ -456,38 +467,49 @@ def make_message(source, entry):
 
     persian_title = translate_to_persian(title)
     time.sleep(TRANSLATION_DELAY)
+    persian_summary = translate_to_persian(raw_summary) if raw_summary else ""
+    if persian_summary:
+        time.sleep(TRANSLATION_DELAY)
     persian_article = translate_to_persian(article_text) if article_text else "متن خبر از ناشر قابل دریافت نبود."
     article_status = (
         ""
         if full_article
         else "⚠️ متن کامل از ناشر در دسترس نبود؛ متن موجود از خبر ارسال شده است و ممکن است ناقص باشد."
     )
-    body_lines = [
-        f"📅 تاریخ انتشار: {kabul_published}",
+
+    # Summary is translated from the publisher's own RSS description;
+    # the bot does not invent market direction, forecasts, or additional claims.
+    lines = [
+        "<b>📡 Gold Channel | XAU</b>",
+        "<b>📰 خبر اقتصادی | Gold News</b>",
         "",
-        "🔎 متن خبر:",
+        f"<b>عنوان فارسی:</b> {html.escape(persian_title, quote=False)}",
+        f"<b>عنوان اصلی:</b> {html.escape(title, quote=False)}",
+        f"📅 <b>تاریخ انتشار:</b> {html.escape(kabul_published, quote=False)}",
     ]
+    if persian_summary:
+        lines.extend(["", "<b>📝 خلاصه خبر:</b>", html.escape(persian_summary, quote=False)])
+    lines.extend(["", "<b>🔎 شرح کامل خبر:</b>"])
     if article_status:
-        body_lines.extend([article_status, ""])
-    body_lines.extend([
-        persian_article,
+        lines.extend([article_status, ""])
+    lines.append(_format_article_paragraphs(persian_article))
+    lines.extend([
         "",
-        f"🏛 منبع خبر: {publisher_name}",
-        f"📡 منبع دریافت: {SOURCE_DISPLAY_NAMES.get(source, source)}",
+        f"🏛 <b>منبع خبر:</b> {html.escape(publisher_name, quote=False)}",
+        f"📡 <b>منبع دریافت:</b> {html.escape(SOURCE_DISPLAY_NAMES.get(source, source), quote=False)}",
     ])
     if publisher_link:
-        body_lines.append(f"🔗 لینک منبع: {publisher_link}")
-    body_lines.extend([
+        lines.append(f'🔗 <b>لینک منبع:</b> {html.escape(publisher_link, quote=True)}')
+    lines.extend([
         "",
-        "⚠️ این تحلیل بر اساس اطلاعات زمان انتشار خبر است و سیگنال معاملاتی یا توصیه خریدوفروش نیست.",
+        "<b>📌 یادداشت تحریریه:</b> متن خبر بر اساس اطلاعات منتشرشده از منبع اصلی تنظیم شده است. اگر متن ناشر کامل در دسترس نباشد، این موضوع مشخص می‌شود.",
+        "",
+        "⚠️ این خبر به‌تنهایی سیگنال معاملاتی یا توصیه خریدوفروش نیست.",
+        "",
+        "<b>Gold Admin</b>",
+        "<b>News Admin</b>",
     ])
-    return (
-        "📡 <b>Gold Channel | XAU</b>\n"
-        "📰 <b>خبر اقتصادی | Gold News</b>\n\n"
-        f"📰 عنوان: {persian_title}\n"
-        + "\n".join(body_lines)
-        + "\n\nGold Admin\nNews Admin"
-    )
+    return "\n".join(lines)
 
 def main():
     seen = load_seen()
