@@ -232,6 +232,7 @@ def get_entries(url, source=""):
     """Fetch a feed with retries, then switch to an independent provider if needed."""
     candidates = [url] + _fallback_feed_urls(source, url)
     errors = []
+    last_error = None
     for index, candidate in enumerate(candidates):
         try:
             entries = _fetch_feed_with_retries(candidate)
@@ -239,8 +240,12 @@ def get_entries(url, source=""):
                 print(f"Fallback feed succeeded | {source or 'Unknown source'} | provider={urlparse(candidate).hostname} | entries={len(entries)}")
             return entries
         except Exception as error:
+            last_error = error
             errors.append(f"{urlparse(candidate).hostname}: {error}")
             print(f"Feed provider failed | {source or 'Unknown source'} | {errors[-1]}")
+    # Keep the original exception type for callers/tests when no alternate exists.
+    if len(candidates) == 1 and last_error is not None:
+        raise last_error
     raise RuntimeError(
         f"All {len(candidates)} feed provider(s) failed for {source or url}: " + " || ".join(errors)
     )
