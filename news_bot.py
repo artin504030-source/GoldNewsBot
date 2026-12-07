@@ -271,7 +271,8 @@ def is_recent(entry):
     published = entry_datetime(entry)
     if published is None:
         return False
-    now = datetime.now(timezone.utc)    age = now - published
+    now = datetime.now(timezone.utc)
+    age = now - published
     return timedelta(minutes=-10) <= age <= timedelta(hours=MAX_AGE_HOURS)
 
 def is_breaking_news(title, summary=""):
