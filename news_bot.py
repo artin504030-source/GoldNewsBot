@@ -15,6 +15,7 @@ from goldnewsbot.integration import fetch_and_classify_article
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
+from urllib.parse import parse_qs, urlencode, urlparse
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -128,28 +129,121 @@ def save_seen(seen):
     temp_file.write_text(json.dumps(sorted(seen), ensure_ascii=False), encoding="utf-8")
     temp_file.replace(STATE_FILE)
 
-def get_entries(url):
-    """Fetch RSS/Atom with bounded retries for transient failures."""
-    last_error = None
-    for attempt in range(3):
+# Retry transient upstream failures uniformly for every configured RSS/Atom source.
+FEED_RETRY_ATTEMPTS = 3
+FEED_REQUEST_TIMEOUT = 15
+FEED_RETRYABLE_STATUS = {408, 425, 429, 500, 502, 503, 504}
+
+# Official publishers have an aggregator fallback. Google News query feeds use Bing News RSS.
+OFFICIAL_FEED_FALLBACKS = {
+    "Federal Reserve": ("federalreserve.gov", "Federal Reserve press releases monetary policy interest rates"),
+    "BLS": ("bls.gov", "BLS CPI employment jobs labor statistics"),
+    "BEA": ("bea.gov", "BEA GDP PCE personal income economic releases"),
+    "European Central Bank": ("ecb.europa.eu", "ECB press releases monetary policy interest rates"),
+    "Eurostat": ("ec.europa.eu/eurostat", "Eurostat inflation GDP economic statistics"),
+    "Bank of England": ("bankofengland.co.uk", "Bank of England monetary policy rates inflation"),
+    "Bank of Japan": ("boj.or.jp", "Bank of Japan monetary policy economic statistics"),
+}
+
+
+def _retry_wait(response, attempt):
+    """Respect Retry-After when present; otherwise use short exponential backoff."""
+    retry_after = response.headers.get("Retry-After", "") if response is not None else ""
+    if retry_after:
         try:
-            response = requests.get(url, headers={"User-Agent": "GoldNewsBot/2.0"}, timeout=25)
-            if response.status_code == 429:
-                retry_after = response.headers.get("Retry-After", "")
-                try: delay = max(1, min(int(retry_after), 60))
-                except (TypeError, ValueError): delay = 2 ** attempt
-                if attempt == 2: response.raise_for_status()
+            return max(1, min(int(retry_after), 20))
+        except (TypeError, ValueError):
+            try:
+                retry_at = parsedate_to_datetime(retry_after)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                seconds = (retry_at - datetime.now(timezone.utc)).total_seconds()
+                return max(1, min(int(seconds), 20))
+            except Exception:
+                pass
+    return min(2 ** attempt, 8)
+
+
+def _fetch_feed_with_retries(url):
+    last_error = None
+    for attempt in range(FEED_RETRY_ATTEMPTS):
+        response = None
+        try:
+            response = requests.get(
+                url,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; GoldNewsBot/2.1; +https://github.com/)"},
+                timeout=FEED_REQUEST_TIMEOUT,
+            )
+            if response.status_code in FEED_RETRYABLE_STATUS and attempt < FEED_RETRY_ATTEMPTS - 1:
+                delay = _retry_wait(response, attempt)
+                print(f"Temporary feed HTTP {response.status_code}; retry {attempt + 1}/{FEED_RETRY_ATTEMPTS - 1} in {delay}s.")
                 time.sleep(delay)
                 continue
-            if response.status_code >= 500 and attempt < 2:
-                time.sleep(2 ** attempt); continue
             response.raise_for_status()
-            return feedparser.parse(response.content).entries
-        except requests.RequestException as error:
+            parsed = feedparser.parse(response.content)
+            if getattr(parsed, "bozo", False) and not parsed.entries:
+                raise ValueError(f"Invalid RSS/Atom response: {getattr(parsed, 'bozo_exception', 'unknown parse error')}")
+            return parsed.entries
+        except requests.HTTPError as error:
             last_error = error
-            if attempt < 2: time.sleep(2 ** attempt)
-    if last_error: raise last_error
-    raise RuntimeError(f"Feed fetch failed after retries: {url}")
+            status = getattr(getattr(error, "response", None), "status_code", None)
+            if status not in FEED_RETRYABLE_STATUS or attempt >= FEED_RETRY_ATTEMPTS - 1:
+                break
+            delay = _retry_wait(response, attempt)
+            print(f"Temporary feed HTTP error {status}; retry in {delay}s.")
+            time.sleep(delay)
+        except (requests.Timeout, requests.ConnectionError) as error:
+            last_error = error
+            if attempt < FEED_RETRY_ATTEMPTS - 1:
+                delay = _retry_wait(response, attempt)
+                print(f"Temporary feed connection error; retry in {delay}s.")
+                time.sleep(delay)
+        except (requests.RequestException, ValueError) as error:
+            last_error = error
+            if attempt < FEED_RETRY_ATTEMPTS - 1:
+                delay = _retry_wait(response, attempt)
+                print(f"Temporary feed read/parse error; retry in {delay}s.")
+                time.sleep(delay)
+    raise RuntimeError(f"Feed failed after {FEED_RETRY_ATTEMPTS} attempts: {last_error}")
+
+
+def _fallback_feed_urls(source, primary_url):
+    """Build independent RSS fallbacks without changing the source/category label."""
+    fallbacks = []
+    parsed = urlparse(primary_url)
+    if parsed.hostname == "news.google.com":
+        query = parse_qs(parsed.query).get("q", [""])[0]
+        if query:
+            fallbacks.append("https://www.bing.com/news/search?" + urlencode({"q": query, "format": "rss"}))
+    elif source in OFFICIAL_FEED_FALLBACKS:
+        domain, query = OFFICIAL_FEED_FALLBACKS[source]
+        scoped_query = f"site:{domain} {query}"
+        fallbacks.append("https://news.google.com/rss/search?" + urlencode({
+            "q": scoped_query, "hl": "en-US", "gl": "US", "ceid": "US:en"
+        }))
+        fallbacks.append("https://www.bing.com/news/search?" + urlencode({
+            "q": scoped_query, "format": "rss"
+        }))
+    # Preserve order while preventing accidental duplicate requests.
+    return list(dict.fromkeys(url for url in fallbacks if url and url != primary_url))
+
+
+def get_entries(url, source=""):
+    """Fetch a feed with retries, then switch to an independent provider if needed."""
+    candidates = [url] + _fallback_feed_urls(source, url)
+    errors = []
+    for index, candidate in enumerate(candidates):
+        try:
+            entries = _fetch_feed_with_retries(candidate)
+            if index:
+                print(f"Fallback feed succeeded | {source or 'Unknown source'} | provider={urlparse(candidate).hostname} | entries={len(entries)}")
+            return entries
+        except Exception as error:
+            errors.append(f"{urlparse(candidate).hostname}: {error}")
+            print(f"Feed provider failed | {source or 'Unknown source'} | {errors[-1]}")
+    raise RuntimeError(
+        f"All {len(candidates)} feed provider(s) failed for {source or url}: " + " || ".join(errors)
+    )
 
 def entry_id(entry):
     return str(entry.get("id") or entry.get("link") or entry.get("title", "")).strip()
@@ -177,8 +271,7 @@ def is_recent(entry):
     published = entry_datetime(entry)
     if published is None:
         return False
-    now = datetime.now(timezone.utc)
-    age = now - published
+    now = datetime.now(timezone.utc)    age = now - published
     return timedelta(minutes=-10) <= age <= timedelta(hours=MAX_AGE_HOURS)
 
 def is_breaking_news(title, summary=""):
@@ -357,8 +450,7 @@ def _telegram_parts(message, limit=3800):
         if len(remaining) <= content_limit:
             parts.append(remaining)
             break
-        cut = remaining.rfind("\n\n", 0, content_limit + 1)
-        if cut < content_limit // 2:
+        cut = remaining.rfind("\n\n", 0, content_limit + 1)        if cut < content_limit // 2:
             cut = remaining.rfind("\n", 0, content_limit + 1)
         if cut < content_limit // 2:
             cut = remaining.rfind(" ", 0, content_limit + 1)
@@ -527,7 +619,7 @@ def main():
     for source, url in feeds_to_check.items():
         if stop_sending or sent_count + preview_count >= MAX_NEWS_PER_RUN: break
         try:
-            entries = get_entries(url)
+            entries = get_entries(url, source=source)
             record_source_check(source, True, len(entries), mode="breaking" if BREAKING_ONLY else "regular")
             print(f"Source OK | {source} | entries={len(entries)}")
             for entry in reversed(entries):
@@ -537,8 +629,7 @@ def main():
                 title = clean_text(entry.get("title", ""))
                 summary = clean_text(entry.get("summary", ""))
                 if not initialized:
-                    seen.add(uid); save_seen(seen); continue
-                if not is_recent(entry):
+                    seen.add(uid); save_seen(seen); continue                if not is_recent(entry):
                     seen.add(uid); save_seen(seen)
                     print("Skipped old/undated news:", title); continue
                 if not is_relevant(title, summary):
