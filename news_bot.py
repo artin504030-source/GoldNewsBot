@@ -204,7 +204,9 @@ def _fetch_feed_with_retries(url):
                 delay = _retry_wait(response, attempt)
                 print(f"Temporary feed read/parse error; retry in {delay}s.")
                 time.sleep(delay)
-    raise RuntimeError(f"Feed failed after {FEED_RETRY_ATTEMPTS} attempts: {last_error}")
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError(f"Feed failed after {FEED_RETRY_ATTEMPTS} attempts.")
 
 
 def _fallback_feed_urls(source, primary_url):
