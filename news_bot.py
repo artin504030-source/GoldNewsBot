@@ -451,7 +451,8 @@ def _telegram_parts(message, limit=3800):
         if len(remaining) <= content_limit:
             parts.append(remaining)
             break
-        cut = remaining.rfind("\n\n", 0, content_limit + 1)        if cut < content_limit // 2:
+        cut = remaining.rfind("\n\n", 0, content_limit + 1)
+        if cut < content_limit // 2:
             cut = remaining.rfind("\n", 0, content_limit + 1)
         if cut < content_limit // 2:
             cut = remaining.rfind(" ", 0, content_limit + 1)
@@ -630,7 +631,8 @@ def main():
                 title = clean_text(entry.get("title", ""))
                 summary = clean_text(entry.get("summary", ""))
                 if not initialized:
-                    seen.add(uid); save_seen(seen); continue                if not is_recent(entry):
+                    seen.add(uid); save_seen(seen); continue
+                if not is_recent(entry):
                     seen.add(uid); save_seen(seen)
                     print("Skipped old/undated news:", title); continue
                 if not is_relevant(title, summary):
