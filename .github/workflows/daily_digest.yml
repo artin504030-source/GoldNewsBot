@@ -2,7 +2,7 @@ name: Gold News Daily Digest
 
 on:
   schedule:
-    - cron: "30 15 * * *" # 20:00 Asia/Kabul (UTC+4:30)
+    - cron: "30 4 * * *" # 09:00 Asia/Kabul (UTC+4:30)
   workflow_dispatch:
     inputs:
       dry_run:
