@@ -2,71 +2,6 @@
   "samples": [
     {
       "symbol": "XAUUSD",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 3706.303
-    },
-    {
-      "symbol": "XAGUSD",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 43.182
-    },
-    {
-      "symbol": "XPTUSD",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 1306.12
-    },
-    {
-      "symbol": "GBPUSD",
-      "timestamp": "2026-12-14T14:00:45+00:00",
-      "price": 1.288405
-    },
-    {
-      "symbol": "USDJPY",
-      "timestamp": "2026-12-14T14:00:45+00:00",
-      "price": 161.8165
-    },
-    {
-      "symbol": "USDCAD",
-      "timestamp": "2026-12-14T14:00:44+00:00",
-      "price": 1.441975
-    },
-    {
-      "symbol": "US30",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 49214.95
-    },
-    {
-      "symbol": "USTEC",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 26384.755
-    },
-    {
-      "symbol": "US500",
-      "timestamp": "2026-12-14T14:00:45+00:00",
-      "price": 7092.18
-    },
-    {
-      "symbol": "DE30",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 25448.05
-    },
-    {
-      "symbol": "USOIL",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 77.272
-    },
-    {
-      "symbol": "UKOIL",
-      "timestamp": "2026-12-14T14:00:46+00:00",
-      "price": 84.472
-    },
-    {
-      "symbol": "XNGUSD",
-      "timestamp": "2026-12-14T14:00:45+00:00",
-      "price": 3.4224
-    },
-    {
-      "symbol": "XAUUSD",
       "timestamp": "2026-12-14T14:30:40+00:00",
       "price": 3696.405
     },
@@ -79,11 +14,6 @@
       "symbol": "XPTUSD",
       "timestamp": "2026-12-14T14:30:39+00:00",
       "price": 1308.79
-    },
-    {
-      "symbol": "XPDUSD",
-      "timestamp": "2026-12-14T14:30:20+00:00",
-      "price": 900.81
     },
     {
       "symbol": "EURUSD",
@@ -20464,6 +20394,86 @@
       "symbol": "XNGUSD",
       "timestamp": "2026-12-22T14:00:45+00:00",
       "price": 3.1503
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 3597.873
+    },
+    {
+      "symbol": "XAGUSD",
+      "timestamp": "2026-12-22T14:30:37+00:00",
+      "price": 41.19
+    },
+    {
+      "symbol": "XPTUSD",
+      "timestamp": "2026-12-22T14:30:37+00:00",
+      "price": 1309.55
+    },
+    {
+      "symbol": "XPDUSD",
+      "timestamp": "2026-12-22T14:30:37+00:00",
+      "price": 908.47
+    },
+    {
+      "symbol": "EURUSD",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 1.070565
+    },
+    {
+      "symbol": "GBPUSD",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 1.279815
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": "2026-12-22T14:30:37+00:00",
+      "price": 161.6325
+    },
+    {
+      "symbol": "AUDUSD",
+      "timestamp": "2026-12-22T14:30:37+00:00",
+      "price": 0.65038
+    },
+    {
+      "symbol": "USDCAD",
+      "timestamp": "2026-12-22T14:30:37+00:00",
+      "price": 1.433355
+    },
+    {
+      "symbol": "US30",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 49911.05
+    },
+    {
+      "symbol": "USTEC",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 27527.495
+    },
+    {
+      "symbol": "US500",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 7323.63
+    },
+    {
+      "symbol": "DE30",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 25995.25
+    },
+    {
+      "symbol": "USOIL",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 83.884
+    },
+    {
+      "symbol": "UKOIL",
+      "timestamp": "2026-12-22T14:30:38+00:00",
+      "price": 91.181
+    },
+    {
+      "symbol": "XNGUSD",
+      "timestamp": "2026-12-22T14:30:31+00:00",
+      "price": 3.1585
     }
   ],
   "daily_open": {
@@ -21783,5 +21793,5 @@
     "daily_close": "2026-12-21",
     "weekend_closed": "2026-12-20"
   },
-  "last_price_slot": "2026-12-22T14:00:00+00:00"
+  "last_price_slot": "2026-12-22T14:30:00+00:00"
 }
