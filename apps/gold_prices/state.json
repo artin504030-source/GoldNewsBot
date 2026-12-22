@@ -1,84 +1,9 @@
 {
   "samples": [
     {
-      "symbol": "XAUUSD",
-      "timestamp": "2026-12-14T04:30:34+00:00",
-      "price": 3704.265
-    },
-    {
-      "symbol": "XAGUSD",
-      "timestamp": "2026-12-14T04:30:34+00:00",
-      "price": 43.32
-    },
-    {
-      "symbol": "XPTUSD",
-      "timestamp": "2026-12-14T04:30:34+00:00",
-      "price": 1296.43
-    },
-    {
-      "symbol": "XPDUSD",
-      "timestamp": "2026-12-14T04:30:28+00:00",
-      "price": 905.08
-    },
-    {
-      "symbol": "EURUSD",
-      "timestamp": "2026-12-14T04:30:32+00:00",
-      "price": 1.078945
-    },
-    {
       "symbol": "GBPUSD",
       "timestamp": "2026-12-14T04:30:35+00:00",
       "price": 1.292105
-    },
-    {
-      "symbol": "USDJPY",
-      "timestamp": "2026-12-14T04:30:32+00:00",
-      "price": 161.3895
-    },
-    {
-      "symbol": "AUDUSD",
-      "timestamp": "2026-12-14T04:30:33+00:00",
-      "price": 0.65147
-    },
-    {
-      "symbol": "USDCAD",
-      "timestamp": "2026-12-14T04:30:29+00:00",
-      "price": 1.437845
-    },
-    {
-      "symbol": "US30",
-      "timestamp": "2026-12-14T04:30:31+00:00",
-      "price": 49335.95
-    },
-    {
-      "symbol": "USTEC",
-      "timestamp": "2026-12-14T04:30:34+00:00",
-      "price": 26418.255
-    },
-    {
-      "symbol": "US500",
-      "timestamp": "2026-12-14T04:30:34+00:00",
-      "price": 7113.81
-    },
-    {
-      "symbol": "DE30",
-      "timestamp": "2026-12-14T04:30:30+00:00",
-      "price": 25295.05
-    },
-    {
-      "symbol": "USOIL",
-      "timestamp": "2026-12-14T04:30:34+00:00",
-      "price": 77.238
-    },
-    {
-      "symbol": "UKOIL",
-      "timestamp": "2026-12-14T04:30:34+00:00",
-      "price": 84.528
-    },
-    {
-      "symbol": "XNGUSD",
-      "timestamp": "2026-12-14T04:30:32+00:00",
-      "price": 3.50185
     },
     {
       "symbol": "XAUUSD",
@@ -20079,6 +20004,86 @@
       "symbol": "XNGUSD",
       "timestamp": "2026-12-22T04:00:17+00:00",
       "price": 3.1056
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-22T04:30:35+00:00",
+      "price": 3598.218
+    },
+    {
+      "symbol": "XAGUSD",
+      "timestamp": "2026-12-22T04:30:35+00:00",
+      "price": 41.56
+    },
+    {
+      "symbol": "XPTUSD",
+      "timestamp": "2026-12-22T04:30:34+00:00",
+      "price": 1315.51
+    },
+    {
+      "symbol": "XPDUSD",
+      "timestamp": "2026-12-22T04:30:35+00:00",
+      "price": 910.68
+    },
+    {
+      "symbol": "EURUSD",
+      "timestamp": "2026-12-22T04:30:34+00:00",
+      "price": 1.068725
+    },
+    {
+      "symbol": "GBPUSD",
+      "timestamp": "2026-12-22T04:30:34+00:00",
+      "price": 1.276135
+    },
+    {
+      "symbol": "USDJPY",
+      "timestamp": "2026-12-22T04:30:34+00:00",
+      "price": 161.6295
+    },
+    {
+      "symbol": "AUDUSD",
+      "timestamp": "2026-12-22T04:30:25+00:00",
+      "price": 0.64802
+    },
+    {
+      "symbol": "USDCAD",
+      "timestamp": "2026-12-22T04:30:34+00:00",
+      "price": 1.436265
+    },
+    {
+      "symbol": "US30",
+      "timestamp": "2026-12-22T04:30:34+00:00",
+      "price": 49917.05
+    },
+    {
+      "symbol": "USTEC",
+      "timestamp": "2026-12-22T04:30:34+00:00",
+      "price": 27799.745
+    },
+    {
+      "symbol": "US500",
+      "timestamp": "2026-12-22T04:30:35+00:00",
+      "price": 7353.26
+    },
+    {
+      "symbol": "DE30",
+      "timestamp": "2026-12-22T04:30:33+00:00",
+      "price": 25886.15
+    },
+    {
+      "symbol": "USOIL",
+      "timestamp": "2026-12-22T04:30:33+00:00",
+      "price": 81.413
+    },
+    {
+      "symbol": "UKOIL",
+      "timestamp": "2026-12-22T04:30:35+00:00",
+      "price": 88.686
+    },
+    {
+      "symbol": "XNGUSD",
+      "timestamp": "2026-12-22T04:30:33+00:00",
+      "price": 3.10635
     }
   ],
   "daily_open": {
@@ -21398,5 +21403,5 @@
     "daily_close": "2026-12-21",
     "weekend_closed": "2026-12-20"
   },
-  "last_price_slot": "2026-12-22T04:00:00+00:00"
+  "last_price_slot": "2026-12-22T04:30:00+00:00"
 }
