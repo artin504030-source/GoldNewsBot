@@ -11,11 +11,6 @@
       "price": 1.275595
     },
     {
-      "symbol": "USDJPY",
-      "timestamp": "2026-12-16T22:30:35+00:00",
-      "price": 162.1095
-    },
-    {
       "symbol": "AUDUSD",
       "timestamp": "2026-12-16T22:30:39+00:00",
       "price": 0.63894
@@ -24,11 +19,6 @@
       "symbol": "USDCAD",
       "timestamp": "2026-12-16T22:30:38+00:00",
       "price": 1.448245
-    },
-    {
-      "symbol": "XAUUSD",
-      "timestamp": "2026-12-16T22:30:32.973000+00:00",
-      "price": 3658.310059
     },
     {
       "symbol": "XAUUSD",
@@ -22284,6 +22274,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2026-12-24T22:10:12.976000+00:00",
       "price": 3636.98999
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-24T22:30:12.970000+00:00",
+      "price": 3636.98999
     }
   ],
   "daily_open": {
@@ -23749,5 +23744,5 @@
     "daily_close": "2026-12-24",
     "weekend_closed": "2026-12-20"
   },
-  "last_price_slot": "2026-12-24T22:00:00+00:00"
+  "last_price_slot": "2026-12-24T22:30:00+00:00"
 }
