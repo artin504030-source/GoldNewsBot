@@ -1,84 +1,9 @@
 {
   "samples": [
     {
-      "symbol": "XAUUSD",
-      "timestamp": "2026-12-17T07:30:34+00:00",
-      "price": 3685.327
-    },
-    {
-      "symbol": "XAGUSD",
-      "timestamp": "2026-12-17T07:30:34+00:00",
-      "price": 43.296
-    },
-    {
-      "symbol": "XPTUSD",
-      "timestamp": "2026-12-17T07:30:32+00:00",
-      "price": 1321.21
-    },
-    {
-      "symbol": "XPDUSD",
-      "timestamp": "2026-12-17T07:30:22+00:00",
-      "price": 911.73
-    },
-    {
-      "symbol": "EURUSD",
-      "timestamp": "2026-12-17T07:30:31+00:00",
-      "price": 1.067695
-    },
-    {
-      "symbol": "GBPUSD",
-      "timestamp": "2026-12-17T07:30:32+00:00",
-      "price": 1.277095
-    },
-    {
-      "symbol": "USDJPY",
-      "timestamp": "2026-12-17T07:30:31+00:00",
-      "price": 162.1205
-    },
-    {
-      "symbol": "AUDUSD",
-      "timestamp": "2026-12-17T07:30:32+00:00",
-      "price": 0.64059
-    },
-    {
-      "symbol": "USDCAD",
-      "timestamp": "2026-12-17T07:30:34+00:00",
-      "price": 1.446465
-    },
-    {
-      "symbol": "US30",
-      "timestamp": "2026-12-17T07:30:34+00:00",
-      "price": 48081.95
-    },
-    {
-      "symbol": "USTEC",
-      "timestamp": "2026-12-17T07:30:34+00:00",
-      "price": 26590.405
-    },
-    {
-      "symbol": "US500",
-      "timestamp": "2026-12-17T07:30:34+00:00",
-      "price": 7024.31
-    },
-    {
       "symbol": "DE30",
       "timestamp": "2026-12-17T07:30:35+00:00",
       "price": 25125.25
-    },
-    {
-      "symbol": "USOIL",
-      "timestamp": "2026-12-17T07:30:34+00:00",
-      "price": 79.387
-    },
-    {
-      "symbol": "UKOIL",
-      "timestamp": "2026-12-17T07:30:31+00:00",
-      "price": 86.574
-    },
-    {
-      "symbol": "XNGUSD",
-      "timestamp": "2026-12-17T07:30:33+00:00",
-      "price": 3.35935
     },
     {
       "symbol": "XAUUSD",
@@ -21189,6 +21114,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2026-12-25T07:00:13.220000+00:00",
       "price": 3636.98999
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-25T07:30:14.042000+00:00",
+      "price": 3636.98999
     }
   ],
   "daily_open": {
@@ -22654,5 +22584,5 @@
     "daily_close": "2026-12-24",
     "weekend_closed": "2026-12-20"
   },
-  "last_price_slot": "2026-12-25T07:00:00+00:00"
+  "last_price_slot": "2026-12-25T07:30:00+00:00"
 }
