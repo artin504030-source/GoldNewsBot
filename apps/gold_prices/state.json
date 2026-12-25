@@ -1,11 +1,6 @@
 {
   "samples": [
     {
-      "symbol": "DE30",
-      "timestamp": "2026-12-17T07:30:35+00:00",
-      "price": 25125.25
-    },
-    {
       "symbol": "XAUUSD",
       "timestamp": "2026-12-17T08:00:43+00:00",
       "price": 3676.969
@@ -21119,6 +21114,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2026-12-25T07:30:14.042000+00:00",
       "price": 3636.98999
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-25T08:00:13.547000+00:00",
+      "price": 3636.98999
     }
   ],
   "daily_open": {
@@ -22584,5 +22584,5 @@
     "daily_close": "2026-12-24",
     "weekend_closed": "2026-12-20"
   },
-  "last_price_slot": "2026-12-25T07:30:00+00:00"
+  "last_price_slot": "2026-12-25T08:00:00+00:00"
 }
