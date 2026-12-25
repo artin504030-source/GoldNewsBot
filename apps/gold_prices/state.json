@@ -16,11 +16,6 @@
       "price": 1316.95
     },
     {
-      "symbol": "XPDUSD",
-      "timestamp": "2026-12-17T12:00:40+00:00",
-      "price": 909.88
-    },
-    {
       "symbol": "EURUSD",
       "timestamp": "2026-12-17T12:00:43+00:00",
       "price": 1.069895
@@ -20674,6 +20669,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2026-12-25T11:30:13.838000+00:00",
       "price": 3636.98999
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2026-12-25T12:00:13.868000+00:00",
+      "price": 3638.100098
     }
   ],
   "daily_open": {
@@ -22139,5 +22139,5 @@
     "daily_close": "2026-12-24",
     "weekend_closed": "2026-12-20"
   },
-  "last_price_slot": "2026-12-25T11:30:00+00:00"
+  "last_price_slot": "2026-12-25T12:00:00+00:00"
 }
