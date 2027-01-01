@@ -71,11 +71,6 @@
       "price": 88.381
     },
     {
-      "symbol": "XNGUSD",
-      "timestamp": "2026-12-24T02:30:04+00:00",
-      "price": 3.02185
-    },
-    {
       "symbol": "XAUUSD",
       "timestamp": "2026-12-24T03:00:42+00:00",
       "price": 3634.633
@@ -17889,6 +17884,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2027-01-01T02:00:30.880000+00:00",
       "price": 3577.629883
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2027-01-01T02:30:32.034000+00:00",
+      "price": 3577.629883
     }
   ],
   "daily_open": {
@@ -19682,5 +19682,5 @@
     "daily_close": "2026-12-31",
     "weekend_closed": "2026-12-27"
   },
-  "last_price_slot": "2027-01-01T02:00:00+00:00"
+  "last_price_slot": "2027-01-01T02:30:00+00:00"
 }
