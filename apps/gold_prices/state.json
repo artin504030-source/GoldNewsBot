@@ -1,41 +1,6 @@
 {
   "samples": [
     {
-      "symbol": "XAUUSD",
-      "timestamp": "2026-12-24T21:00:42.426000+00:00",
-      "price": 3636.98999
-    },
-    {
-      "symbol": "EURUSD",
-      "timestamp": "2026-12-24T21:30:30+00:00",
-      "price": 1.070435
-    },
-    {
-      "symbol": "GBPUSD",
-      "timestamp": "2026-12-24T21:30:14+00:00",
-      "price": 1.279135
-    },
-    {
-      "symbol": "USDJPY",
-      "timestamp": "2026-12-24T21:30:29+00:00",
-      "price": 161.992
-    },
-    {
-      "symbol": "AUDUSD",
-      "timestamp": "2026-12-24T21:30:33+00:00",
-      "price": 0.651625
-    },
-    {
-      "symbol": "USDCAD",
-      "timestamp": "2026-12-24T21:30:31+00:00",
-      "price": 1.43492
-    },
-    {
-      "symbol": "XAUUSD",
-      "timestamp": "2026-12-24T21:30:20.769000+00:00",
-      "price": 3636.98999
-    },
-    {
       "symbol": "EURUSD",
       "timestamp": "2026-12-24T21:58:59+00:00",
       "price": 1.070445
@@ -15354,6 +15319,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2027-01-01T21:00:31.958000+00:00",
       "price": 3577.629883
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2027-01-01T21:30:32.003000+00:00",
+      "price": 3577.629883
     }
   ],
   "daily_open": {
@@ -17147,5 +17117,5 @@
     "daily_close": "2026-12-31",
     "weekend_closed": "2026-12-27"
   },
-  "last_price_slot": "2027-01-01T21:00:00+00:00"
+  "last_price_slot": "2027-01-01T21:30:00+00:00"
 }
