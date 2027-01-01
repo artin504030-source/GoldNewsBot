@@ -2,71 +2,6 @@
   "samples": [
     {
       "symbol": "XAUUSD",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 3636.006
-    },
-    {
-      "symbol": "XAGUSD",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 42.214
-    },
-    {
-      "symbol": "XPTUSD",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 1369.28
-    },
-    {
-      "symbol": "XPDUSD",
-      "timestamp": "2026-12-24T04:00:39+00:00",
-      "price": 940.93
-    },
-    {
-      "symbol": "EURUSD",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 1.068635
-    },
-    {
-      "symbol": "GBPUSD",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 1.277295
-    },
-    {
-      "symbol": "USDJPY",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 161.7865
-    },
-    {
-      "symbol": "AUDUSD",
-      "timestamp": "2026-12-24T04:00:37+00:00",
-      "price": 0.65161
-    },
-    {
-      "symbol": "USDCAD",
-      "timestamp": "2026-12-24T04:00:38+00:00",
-      "price": 1.435645
-    },
-    {
-      "symbol": "USTEC",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 27885.095
-    },
-    {
-      "symbol": "US500",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 7395.41
-    },
-    {
-      "symbol": "USOIL",
-      "timestamp": "2026-12-24T04:00:40+00:00",
-      "price": 80.671
-    },
-    {
-      "symbol": "UKOIL",
-      "timestamp": "2026-12-24T04:00:41+00:00",
-      "price": 87.934
-    },
-    {
-      "symbol": "XAUUSD",
       "timestamp": "2026-12-24T04:30:56+00:00",
       "price": 3638.991
     },
@@ -17599,6 +17534,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2027-01-01T04:00:31.103000+00:00",
       "price": 3577.629883
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2027-01-01T04:30:31.082000+00:00",
+      "price": 3577.629883
     }
   ],
   "daily_open": {
@@ -19392,5 +19332,5 @@
     "daily_close": "2026-12-31",
     "weekend_closed": "2026-12-27"
   },
-  "last_price_slot": "2027-01-01T04:00:00+00:00"
+  "last_price_slot": "2027-01-01T04:30:00+00:00"
 }
