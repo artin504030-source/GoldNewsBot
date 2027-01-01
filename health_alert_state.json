@@ -1,8 +1,8 @@
 {
   "active_alerts": {
     "workflow:Gold News Breaking Monitor:failures": {
-      "fingerprint": "53021437622,52957893638,52896222101",
-      "sent_at_utc": "2026-12-31T19:00:56.914372+00:00"
+      "fingerprint": "53060486684,53021437622,52957893638",
+      "sent_at_utc": "2027-01-01T00:14:31.063353+00:00"
     },
     "workflow:Gold News Bot:failures": {
       "fingerprint": "53037986579,52981844109,52912345613",
@@ -12,17 +12,17 @@
       "fingerprint": "52966040423,52746915857,52525367559",
       "sent_at_utc": "2026-12-31T12:39:15.369665+00:00"
     },
-    "workflow:Gold News Breaking Monitor:stale": {
-      "fingerprint": "53021437622",
-      "sent_at_utc": "2026-12-31T21:01:46.286753+00:00"
-    },
     "workflow:Gold News Bot:stale": {
       "fingerprint": "53037986579",
       "sent_at_utc": "2026-12-31T22:43:09.250386+00:00"
     },
-    "workflow:Gold News Analyst:stale": {
-      "fingerprint": "53038206513",
-      "sent_at_utc": "2026-12-31T22:43:12.225036+00:00"
+    "workflow:Gold Reports Bot:stale": {
+      "fingerprint": "53050225040",
+      "sent_at_utc": "2027-01-01T00:14:37.084052+00:00"
+    },
+    "workflow:Gold Priced-In Analyst:stale": {
+      "fingerprint": "53050260835",
+      "sent_at_utc": "2027-01-01T00:14:38.583446+00:00"
     }
   }
 }
