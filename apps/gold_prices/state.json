@@ -16,16 +16,6 @@
       "price": 1.070905
     },
     {
-      "symbol": "GBPUSD",
-      "timestamp": "2026-12-24T18:00:35+00:00",
-      "price": 1.28041
-    },
-    {
-      "symbol": "USDJPY",
-      "timestamp": "2026-12-24T18:00:15+00:00",
-      "price": 161.8695
-    },
-    {
       "symbol": "AUDUSD",
       "timestamp": "2026-12-24T18:00:43+00:00",
       "price": 0.65188
@@ -15579,6 +15569,11 @@
       "symbol": "XAUUSD",
       "timestamp": "2027-01-01T17:41:31.677000+00:00",
       "price": 3577.629883
+    },
+    {
+      "symbol": "XAUUSD",
+      "timestamp": "2027-01-01T18:00:32.124000+00:00",
+      "price": 3577.629883
     }
   ],
   "daily_open": {
@@ -17372,5 +17367,5 @@
     "daily_close": "2026-12-31",
     "weekend_closed": "2026-12-27"
   },
-  "last_price_slot": "2027-01-01T17:30:00+00:00"
+  "last_price_slot": "2027-01-01T18:00:00+00:00"
 }
